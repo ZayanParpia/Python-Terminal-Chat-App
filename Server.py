@@ -7,13 +7,16 @@ ADDRESS = (SERVER, PORT)
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.bind(ADDRESS)
 
-msg = "hello!"
 
 def start():
     server.listen()
     conn, addr = server.accept()
-    print(f"{addr} Connected")
-    conn.send(msg.encode('utf-8'))
-    conn.close()
+    print(f"{addr[0]} Connected")
+
+    while True:
+        msg = conn.recv(1024)
+        print(f"{addr[0]}: {msg.decode()}")
+
+
 
 start()
