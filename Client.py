@@ -9,7 +9,7 @@ while True:
 
         port = int(input('Enter Port: '))
 
-        client.connect((server, port))
+        client.connect(("10.0.0.128", 5512))
         break
 
     except socket.gaierror:
