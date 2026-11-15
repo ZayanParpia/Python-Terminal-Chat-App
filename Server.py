@@ -24,6 +24,12 @@ def handle_client(conn, addr):
             print(f"{addr[0]}: {msg.decode()}")
 
         if msg == b"!LIST":
+            print("CONNECTED IPS...\n_________________")
+
+            for ips in connections:
+                print(ips)
+            print("_________________")
+                
 
 
 
@@ -34,6 +40,10 @@ def start():
         conn, addr = server.accept()
 
         print(f"Connected: {addr[0]}")
+
+        connections.append(addr[0])
+
+        print(f"LIST: {connections}")
 
         thread = threading.Thread(target=handle_client, args=(conn, addr))
 

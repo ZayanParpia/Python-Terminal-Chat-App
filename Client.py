@@ -27,6 +27,7 @@ while True:
 
     if msg == "!CLOSE":
         client.close()
+        break
 
 
 
