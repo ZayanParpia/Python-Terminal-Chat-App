@@ -14,9 +14,6 @@ while True:
 
         client.connect(("10.0.0.128", 5512))
 
-        server_msg = client.recv(1024)
-        print(server_msg.decode())
-
         break
     
     except socket.gaierror:
@@ -35,6 +32,9 @@ while True:
     if msg == "!CLOSE":
         client.close()
         break
+    
+    data = client.recv(1024)
+    print(data.decode("utf-8"))
 
 
 

@@ -12,3 +12,11 @@ How to send message back to every connected device
 
 Tyr to get server to send message to client
 
+
+
+Next steps
+
+
+
+Fix client stalling after first message 
+
