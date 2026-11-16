@@ -8,7 +8,10 @@ ADDRESS = (SERVER, PORT)
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.bind(ADDRESS)
 
+data = 'hello!'
+
 connections = []
+
 
 def handle_client(conn, addr):
 
@@ -41,9 +44,11 @@ def start():
 
         print(f"Connected: {addr[0]}")
 
+        conn.send(data.encode("utf-8"))
+
+        
         connections.append(addr[0])
 
-        print(f"LIST: {connections}")
 
         thread = threading.Thread(target=handle_client, args=(conn, addr))
 

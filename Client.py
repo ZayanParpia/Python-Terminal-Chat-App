@@ -3,15 +3,22 @@ import time
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
+
 while True:
+
+    
     try:
         server = str(input('Enter Server IP: '))
 
         port = int(input('Enter Port: '))
 
         client.connect(("10.0.0.128", 5512))
-        break
 
+        server_msg = client.recv(1024)
+        print(server_msg.decode())
+
+        break
+    
     except socket.gaierror:
         print("Error, Try Again")
         continue
