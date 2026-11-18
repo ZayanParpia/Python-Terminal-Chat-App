@@ -28,7 +28,7 @@ def handle_client(conn, addr):
         store_ip.put(addr[0])
 
         
-        if msg == b"!CLOSE":
+        if msg == b"!CLOSE" or not msg:
             conn.close()
             
             print(f"{addr[0]} Disconnected...")
