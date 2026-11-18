@@ -1,6 +1,11 @@
 import socket 
 import threading
 import queue
+from datetime import datetime
+import random
+
+
+
 
 SERVER = "10.0.0.128"
 PORT = 5512
@@ -17,6 +22,8 @@ msg_queue = queue.Queue()
 
 store_ip = queue.Queue()
 
+timestamp = queue.Queue()
+
 def handle_client(conn, addr):
 
     while True:
@@ -26,6 +33,8 @@ def handle_client(conn, addr):
         msg_queue.put(msg.decode("utf-8"))
 
         store_ip.put(addr[0])
+
+        timestamp.put(datetime.now())
 
         
         if msg == b"!CLOSE" or not msg:
@@ -47,8 +56,9 @@ def handle_client(conn, addr):
 
 def broadcast():
     while True:
-        store_ip_send = store_ip.get()
-        msg = f"{store_ip_send}: {msg_queue.get()}"
+
+        time_format = timestamp.get().strftime("%Y-%m-%d %I:%M:%S %p")
+        msg = f"\n{store_ip.get()} | {time_format}: {msg_queue.get()}"
 
 
         for nodes in connections:
