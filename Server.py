@@ -15,6 +15,8 @@ msg_queue = queue.Queue()
 
 #Message Reciving and Broadcasting 
 
+store_ip = queue.Queue()
+
 def handle_client(conn, addr):
 
     while True:
@@ -22,6 +24,9 @@ def handle_client(conn, addr):
         msg = conn.recv(1024)
 
         msg_queue.put(msg.decode("utf-8"))
+
+        store_ip.put(addr[0])
+
         
         if msg == b"!CLOSE":
             conn.close()
@@ -42,7 +47,9 @@ def handle_client(conn, addr):
 
 def broadcast():
     while True:
-        msg = msg_queue.get()
+        store_ip_send = store_ip.get()
+        msg = f"{store_ip_send}: {msg_queue.get()}"
+
 
         for nodes in connections:
             conn = nodes

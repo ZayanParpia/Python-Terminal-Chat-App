@@ -24,3 +24,7 @@ Fix client stalling after first message
 
 get ip said xyz
 
+
+
+get other device to be able to send to
+

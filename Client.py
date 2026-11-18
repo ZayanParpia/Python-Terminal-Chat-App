@@ -26,7 +26,7 @@ def start():
         receive_messages = threading.Thread(target=receive, daemon=True)
         receive_messages.start()
         
-        msg = input('Enter Message to Send: ')
+        msg = input()
         
         if msg == "!CLOSE":
             client.close()
@@ -37,7 +37,7 @@ def start():
 def receive():
     while True:
         data = client.recv(1024)
-        print(data.decode("utf-8"))
+        print(f"\n{data.decode("utf-8")}")
 
 
 
