@@ -21,16 +21,13 @@ def handle_client(conn, addr):
         
         msg = conn.recv(1024)
 
-        # msg.decode("utf-8")
-
         msg_queue.put(msg.decode("utf-8"))
         
-        if msg == b"":
+        if msg == b"!CLOSE":
             conn.close()
             
             print(f"{addr[0]} Disconnected...")
-
-        
+            
         else:
             print(f"{addr[0]}: {msg.decode()}")
 
@@ -42,6 +39,14 @@ def handle_client(conn, addr):
         #         print(ips)
         #     print("_________________")
 
+
+def broadcast():
+    while True:
+        msg = msg_queue.get()
+
+        for nodes in connections:
+            conn = nodes
+            conn.send(msg.encode("utf-8"))
 
 def start():
     server.listen()
@@ -56,16 +61,11 @@ def start():
         print(f"LIST: {connections}")
         
         thread = threading.Thread(target=handle_client, args=(conn, addr))
+        boradcast_thread = threading.Thread(target=broadcast, daemon=True).start()
 
         print(f"{addr[0]} Connected")
 
         thread.start()
 
-        msg = msg_queue.get()
-
-        #Send Message broadcast to all connected devices
-        for nodes in connections:
-            conn = nodes
-            conn.send(msg.encode("utf-8"))
 
 start()

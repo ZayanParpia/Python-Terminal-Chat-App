@@ -18,5 +18,9 @@ Next steps
 
 
 
-Fix client stalling after first message 
+Fix client stalling after first message
+
+
+
+get ip said xyz
 
