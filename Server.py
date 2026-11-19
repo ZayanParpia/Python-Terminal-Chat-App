@@ -4,17 +4,19 @@ import queue
 from datetime import datetime
 import random
 
-
-
-
 SERVER = "10.0.0.128"
 PORT = 5512
 ADDRESS = (SERVER, PORT)
+
+LIST_IP = queue.Queue()
+DM = False
+EXPORT = False
 
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.bind(ADDRESS)
 
 connections = []
+ip_addresses = []
 
 msg_queue = queue.Queue()
 
@@ -44,21 +46,15 @@ def handle_client(conn, addr):
             
                 print(f"{addr[0]} Disconnected...")
                 return
-
+            elif msg == b"!LIST": 
+                ips = "\n".join(ip for ip in ip_addresses)
+                ip_message = ips + " is Connected..."
+                conn.send(ip_message.encode("utf-8"))
+                
         except ConnectionResetError:
             return
-        break
+            
 
-        
-
-
-
-        # if msg == b"!LIST":
-        #     print("CONNECTED IPS...\n_________________")
-
-        #     for ips in connections:
-        #         print(ips)
-        #     print("_________________")
 
 
 def broadcast():
@@ -66,15 +62,13 @@ def broadcast():
 
         time_format = timestamp.get().strftime("%Y-%m-%d %I:%M:%S %p")
         msg = f"\n{store_ip.get()} | {time_format}: {msg_queue.get()}"
-
-
+        
         for nodes in connections:
             conn = nodes
             conn.send(msg.encode("utf-8"))
-
+            
 def start():
     server.listen()
-    
     
     while True:
         conn, addr = server.accept()
@@ -82,6 +76,8 @@ def start():
         print(f"Connected: {addr[0]}")
 
         connections.append(conn)
+        ip_addresses.append(addr[0])
+
         print(f"LIST: {connections}")
         
         thread = threading.Thread(target=handle_client, args=(conn, addr))
