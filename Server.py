@@ -27,23 +27,30 @@ timestamp = queue.Queue()
 def handle_client(conn, addr):
 
     while True:
-        
-        msg = conn.recv(1024)
 
-        msg_queue.put(msg.decode("utf-8"))
+        try:
+            msg = conn.recv(1024)
 
-        store_ip.put(addr[0])
+            msg_queue.put(msg.decode("utf-8"))
 
-        timestamp.put(datetime.now())
+            store_ip.put(addr[0])
 
-        
-        if msg == b"!CLOSE" or not msg:
-            conn.close()
-            
-            print(f"{addr[0]} Disconnected...")
-            
-        else:
+            timestamp.put(datetime.now())
+
             print(f"{addr[0]}: {msg.decode()}")
+        
+            if msg == b"!CLOSE" or not msg:
+                conn.close()
+            
+                print(f"{addr[0]} Disconnected...")
+                return
+
+        except ConnectionResetError:
+            return
+        break
+
+        
+
 
 
         # if msg == b"!LIST":
