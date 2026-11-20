@@ -44,20 +44,26 @@ def handle_client(conn, addr):
             print(f"{addr[0]}: {msg.decode()}")
 
             if msg == b"!CLOSE":
+                connections.remove(conn)
                 conn.close()
-            
+                
                 print(f"{addr[0]} Disconnected...")
-        
+                return
+            
             elif msg == b"!LIST": 
                 ips = "\n".join(ip for ip in ip_addresses)
                 ip_message = ips + " is Connected..."
                 conn.send(ip_message.encode("utf-8"))
                 
         except ConnectionResetError:
+
+            connections.remove(conn)
+
             conn.close()
             
             print(f"{addr[0]} Disconnected...")
-            
+
+
             return
             
 
@@ -75,6 +81,8 @@ def broadcast():
             
 def start():
     server.listen()
+
+    boradcast_thread = threading.Thread(target=broadcast, daemon=True).start()
     
     while True:
         conn, addr = server.accept()
@@ -87,7 +95,7 @@ def start():
         print(f"LIST: {connections}")
         
         thread = threading.Thread(target=handle_client, args=(conn, addr))
-        boradcast_thread = threading.Thread(target=broadcast, daemon=True).start()
+        
 
         print(f"{addr[0]} Connected")
 
