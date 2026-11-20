@@ -38,7 +38,21 @@ Make it so that break connection dosent kill server
 
 Then Add Commands
 
+!LIST
+
+!DM
+
+!EXPORT
+
+
+
+Why disconnecting breaks it again not a socket?
+
 
 
 and DMs
+
+
+
+Rate Limiting
 

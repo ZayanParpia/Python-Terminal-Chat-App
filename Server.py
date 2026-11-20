@@ -18,6 +18,8 @@ server.bind(ADDRESS)
 connections = []
 ip_addresses = []
 
+msg = b""
+
 msg_queue = queue.Queue()
 
 #Message Reciving and Broadcasting 
@@ -40,18 +42,22 @@ def handle_client(conn, addr):
             timestamp.put(datetime.now())
 
             print(f"{addr[0]}: {msg.decode()}")
-        
-            if msg == b"!CLOSE" or not msg:
+
+            if msg == b"!CLOSE":
                 conn.close()
             
                 print(f"{addr[0]} Disconnected...")
-                return
+        
             elif msg == b"!LIST": 
                 ips = "\n".join(ip for ip in ip_addresses)
                 ip_message = ips + " is Connected..."
                 conn.send(ip_message.encode("utf-8"))
                 
         except ConnectionResetError:
+            conn.close()
+            
+            print(f"{addr[0]} Disconnected...")
+            
             return
             
 
