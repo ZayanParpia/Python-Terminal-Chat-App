@@ -54,6 +54,9 @@ def start():
         if msg == "!CLOSE":
             client.close()
             break
+        elif msg == "!DM":
+            client.send(msg.encode('utf-8'))
+            print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
         else:
             client.send(msg.encode('utf-8'))
 

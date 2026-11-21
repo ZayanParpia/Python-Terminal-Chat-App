@@ -55,8 +55,24 @@ def handle_client(conn, addr):
                     ips = f"[{index}]: {element}"
 
                 #ips = "\n".join(ip for ip in ip_addresses)
-                ip_message = ips + " is Connected..."
-                conn.send(ip_message.encode("utf-8"))
+                    ip_message = ips + " is Connected..."
+                    conn.send(ip_message.encode("utf-8"))
+            
+            elif b"!DM:" in msg:
+
+                dm_msg = msg.decode("utf-8")
+
+                dm_ip = dm_msg.split(":")
+
+                dm_ip = dm_ip[1]
+
+                print(dm_msg)
+                
+                for index, conneciton in enumerate(connections):
+                    if dm_ip in connections:
+                        print(connections(index))
+
+
                 
         except ConnectionResetError or ConnectionAbortedError:
 
@@ -89,6 +105,7 @@ def start():
         print(f"Connected: {addr[0]}")
 
         connections.append(conn)
+        print(connections)
         ip_addresses.append(addr[0])
 
         print(f"LIST: {connections}")
