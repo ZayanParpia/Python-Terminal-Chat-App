@@ -43,7 +43,7 @@ def handle_client(conn, addr):
 
             print(f"{addr[0]}: {msg.decode()}")
 
-            if msg == b"!CLOSE":
+            if msg == b"!CLOSE" or msg == b"":
                 connections.remove(conn)
                 conn.close()
                 
@@ -51,24 +51,23 @@ def handle_client(conn, addr):
                 return
             
             elif msg == b"!LIST": 
-                ips = "\n".join(ip for ip in ip_addresses)
+                for index, element in enumerate(ip_addresses):
+                    ips = f"[{index}]: {element}"
+
+                #ips = "\n".join(ip for ip in ip_addresses)
                 ip_message = ips + " is Connected..."
                 conn.send(ip_message.encode("utf-8"))
                 
-        except ConnectionResetError:
+        except ConnectionResetError or ConnectionAbortedError:
 
             connections.remove(conn)
 
             conn.close()
             
             print(f"{addr[0]} Disconnected...")
-
-
+            
             return
             
-
-
-
 def broadcast():
     while True:
 
@@ -100,6 +99,5 @@ def start():
         print(f"{addr[0]} Connected")
 
         thread.start()
-
 
 start()

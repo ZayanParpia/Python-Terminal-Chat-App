@@ -36,13 +36,17 @@ Make it so that break connection dosent kill server
 
 
 
-Then Add Commands
+Write out psedo code for logic behind DMS
 
-!LIST
 
-!DM
 
-!EXPORT
+Then Add Commands 
+
+!LIST 
+
+!DM 
+
+!EXPORT 
 
 
 
