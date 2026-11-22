@@ -70,8 +70,12 @@ def handle_client(conn, addr):
                 print(f"{type(index)}: {index}")
 
                 if 0 <= index < len(connections):
+                    conn = connections[index]
+                    DM_REQUEST = f"\nDM REQUEST From {ip_addresses[index]}"
+                    conn.send(DM_REQUEST.encode("utf-8"))
+
                     print(connections[index])
-                    
+
                 
                 
                 # for index, conneciton in enumerate(connections):
@@ -85,6 +89,7 @@ def handle_client(conn, addr):
         except ConnectionResetError or ConnectionAbortedError:
 
             connections.remove(conn)
+            
 
             conn.close()
             

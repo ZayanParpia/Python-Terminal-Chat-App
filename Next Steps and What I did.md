@@ -60,3 +60,11 @@ and DMs
 
 Rate Limiting
 
+
+
+FROM NOW WRITE DOWN WHAT PART EXACTLY WAS I ON
+
+
+
+Remove Index of ip\_addresses when disconnect by finding out what index they were on the connections
+
