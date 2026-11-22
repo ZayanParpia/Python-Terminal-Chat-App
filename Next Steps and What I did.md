@@ -40,13 +40,13 @@ Write out psedo code for logic behind DMS
 
 
 
-Then Add Commands 
+Then Add Commands
 
-!LIST 
+!LIST
 
-!DM 
+!DM
 
-!EXPORT 
+!EXPORT
 
 
 

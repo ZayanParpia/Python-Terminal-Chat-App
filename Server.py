@@ -65,12 +65,20 @@ def handle_client(conn, addr):
                 dm_ip = dm_msg.split(":")
 
                 dm_ip = dm_ip[1]
+                index = int(dm_ip)
 
-                print(dm_msg)
+                print(f"{type(index)}: {index}")
+
+                if 0 <= index < len(connections):
+                    print(connections[index])
+                    
                 
-                for index, conneciton in enumerate(connections):
-                    if dm_ip in connections:
-                        print(connections(index))
+                
+                # for index, conneciton in enumerate(connections):
+                #     if dm_ip in connections:
+                #         print(connections(index))
+                #         print(connections[dm_ip])
+                #         #print(connections[0])
 
 
                 
