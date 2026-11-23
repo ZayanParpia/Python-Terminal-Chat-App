@@ -66,5 +66,13 @@ FROM NOW WRITE DOWN WHAT PART EXACTLY WAS I ON
 
 
 
+Make it so that the DM request is now a Y or N for accepting or denying it 
+
+Im on the part where IF ITS A YES START A SERVER AND SEND IT TO THE IP
+
+
+
 Remove Index of ip\_addresses when disconnect by finding out what index they were on the connections
+
+
 

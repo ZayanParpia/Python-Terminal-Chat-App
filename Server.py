@@ -70,11 +70,14 @@ def handle_client(conn, addr):
                 print(f"{type(index)}: {index}")
 
                 if 0 <= index < len(connections):
-                    conn = connections[index]
+                    conn_ip = connections[index]
                     DM_REQUEST = f"\nDM REQUEST From {ip_addresses[index]}"
-                    conn.send(DM_REQUEST.encode("utf-8"))
+                    conn_ip.send(DM_REQUEST.encode("utf-8"))
 
                     print(connections[index])
+
+            if msg.strip()("utf-8") == b"y":
+                    print("Accepted")
 
                 
                 
