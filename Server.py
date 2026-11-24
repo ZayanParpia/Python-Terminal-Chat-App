@@ -65,6 +65,7 @@ def handle_client(conn, addr):
                 dm_ip = dm_msg.split(":")
 
                 dm_ip = dm_ip[1]
+                print(dm_ip)
                 index = int(dm_ip)
 
                 print(f"{type(index)}: {index}")
@@ -75,9 +76,23 @@ def handle_client(conn, addr):
                     conn_ip.send(DM_REQUEST.encode("utf-8"))
 
                     print(connections[index])
+                    target_socket = connections[index]
 
-            if msg.strip()("utf-8") == b"y":
-                    print("Accepted")
+                    #DEBUG
+                    print(target_socket)
+                    print(f"Conn: {conn}")
+                    print(f"CONNECTIONS DM_IP: {connections[int(dm_ip)]}")
+
+                    print("waiting for response...")
+                    msg = conn.recv(1024)
+                    msg.decode("utf-8")
+                
+
+                    if target_socket == connections[int(dm_ip)] and msg == b"y":
+                        print("Accepted")
+                        continue
+                    else:
+                        print("Rejected")
 
                 
                 
