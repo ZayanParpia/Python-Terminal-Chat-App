@@ -67,15 +67,28 @@ def receive():
 
         if "DM REQUEST" in data:
             print(f"\n{color}\n{data}\n")
-            print("ACCEPT OR DENY DM REQUEST WITH y/n : ")
-            dm_request = input().lower()
+
+            dm_request = input("Y OR N: ").lower()
             
-            if dm_request == "!DM_REPLY:y":
-                DM_SERVER = socket.gethostbyaddr()
+            if dm_request == "y":
+                print("TRUE")
+                DM_SERVER = client.getsockname()[0]
+
+                print(f"DM SERVER: {DM_SERVER}")
+
                 PORT = 2009
+
+                print(f"PORT: {PORT}")
+
                 DM_SOCKET = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
                 ADDRESS = (DM_SERVER, PORT)
-                client.send(dm_request.encode("utf-8"))
+                
+                send_socket = f"{DM_SERVER}:{PORT}"
+
+                client.sendall(f"{dm_request}|{send_socket}\n".encode("utf-8"))
+
+            else:
+                print("FALSE")
 
 
 

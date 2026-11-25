@@ -2,7 +2,6 @@ import socket
 import threading
 import queue
 from datetime import datetime
-import random
 
 SERVER = "10.0.0.128"
 PORT = 5512
@@ -72,7 +71,7 @@ def handle_client(conn, addr):
 
                 if 0 <= index < len(connections):
                     conn_ip = connections[index]
-                    DM_REQUEST = f"\nDM REQUEST From {ip_addresses[index]}"
+                    DM_REQUEST = f"\nDM REQUEST From {ip_addresses[index]}. Press Enter and then Y/N to Accept or Deny"
                     conn_ip.send(DM_REQUEST.encode("utf-8"))
 
                     print(connections[index])
@@ -90,20 +89,14 @@ def handle_client(conn, addr):
 
                     if target_socket == connections[int(dm_ip)] and msg == b"y":
                         print("Accepted")
-                        continue
-                    else:
-                        print("Rejected")
+                        msg = conn.recv(1024)
+                        print(f"SERVER AND PORT: {msg.decode("utf-8")}")
+                        
 
-                
-                
-                # for index, conneciton in enumerate(connections):
-                #     if dm_ip in connections:
-                #         print(connections(index))
-                #         print(connections[dm_ip])
-                #         #print(connections[0])
-
-
-                
+                    # elif target_socket == connections[int(dm_ip)] and msg == b"n":
+                    #     print("Rejected")
+                    # else:
+                    #     print("NO RESPONSE")
         except ConnectionResetError or ConnectionAbortedError:
 
             connections.remove(conn)
