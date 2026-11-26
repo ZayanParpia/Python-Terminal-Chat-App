@@ -76,15 +76,41 @@ Im on the part where IF ITS A YES START A SERVER AND SEND IT TO THE IP
 
 
 
+Just make the DM part work for now and then worry about the only that IP getting connected
 
 
 
+Nov 26, 2026
+
+Next Steps
+
+
+
+Make it so that the ip and port are split and forwarded to the client
+
+
+
+NEXT STEPS FOR NOV 27
+
+Work on DM.py so that, it allows you to send back and foward
+
+Then work on redirecting connection to that ip 
+
+Then Going back to main server
+
+Then Only allowing that IP
+
+Then Encrypted
 
 \-----------------
 
 
 
-FIXES
+FIXES/UPGRADES
+
+
+
+It shows ip and port on server up front
 
 
 
@@ -92,7 +118,23 @@ FIXES
 
 
 
+Cant message forge and cause DM requests
+
+
+
 FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
+
+
+
+Fix it so you dont have to press enter before you type y/n
+
+
+
+Formatting with DM requests
+
+
+
+DM REJECT
 
 
 

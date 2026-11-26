@@ -2,6 +2,7 @@ import socket
 import time
 import threading
 import random
+import DM
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 colors = {
@@ -60,39 +61,32 @@ def start():
         else:
             client.send(msg.encode('utf-8'))
 
+            
+
+
 def receive():
     while True:
         data = client.recv(1024)
         data = data.decode("utf-8")
+        sender_ip, sender_port = client.getpeername()
+
 
         if "DM REQUEST" in data:
+            
             print(f"\n{color}\n{data}\n")
 
             dm_request = input("Y OR N: ").lower()
             
             if dm_request == "y":
-                print("TRUE")
-                DM_SERVER = client.getsockname()[0]
-
-                print(f"DM SERVER: {DM_SERVER}")
-
-                PORT = 2009
-
-                print(f"PORT: {PORT}")
-
-                DM_SOCKET = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                ADDRESS = (DM_SERVER, PORT)
-                
-                send_socket = f"{DM_SERVER}:{PORT}"
-
-                client.sendall(f"{dm_request}|{send_socket}\n".encode("utf-8"))
-
+                # SERVER = "0.0.0.0"
+                # PORT = 2009
+                DM.test()
             else:
                 print("FALSE")
 
 
 
-            
+        print(f"SENT FROM SERVER?: {sender_ip}")
         print(f"\n{color}\n{data}\n")
 
 

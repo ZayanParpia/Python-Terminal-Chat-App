@@ -86,17 +86,20 @@ def handle_client(conn, addr):
                     msg = conn.recv(1024)
                     msg.decode("utf-8")
                 
-
-                    if target_socket == connections[int(dm_ip)] and msg == b"y":
-                        print("Accepted")
-                        msg = conn.recv(1024)
-                        print(f"SERVER AND PORT: {msg.decode("utf-8")}")
+                    # LATER WORK ON SENDING IP
+                    # if target_socket == connections[int(dm_ip)] and msg == b"y":
+                    #     print("Accepted")
+                    #     msg = conn.recv(1024)
+                    #     accepted_dm_socket = msg.decode('utf-8')
                         
+                    #     print(f"\nSERVER AND PORT: {accepted_dm_socket}")
+                        
+                    #     ip_send = f"10.0.0.128 IP: {ip_addresses[index]}"
 
-                    # elif target_socket == connections[int(dm_ip)] and msg == b"n":
-                    #     print("Rejected")
-                    # else:
-                    #     print("NO RESPONSE")
+                    #     conn_ip.send(ip_send.encode("utf-8"))
+
+
+
         except ConnectionResetError or ConnectionAbortedError:
 
             connections.remove(conn)
@@ -109,6 +112,7 @@ def handle_client(conn, addr):
             return
             
 def broadcast():
+
     while True:
 
         time_format = timestamp.get().strftime("%Y-%m-%d %I:%M:%S %p")
