@@ -81,6 +81,7 @@ def receive():
                 # SERVER = "0.0.0.0"
                 # PORT = 2009
                 DM.test()
+                client.send(dm_request.encode("utf-8"))
             else:
                 print("FALSE")
 

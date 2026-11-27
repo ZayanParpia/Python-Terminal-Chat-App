@@ -6,7 +6,6 @@ from datetime import datetime
 SERVER = "10.0.0.128"
 PORT = 5512
 ADDRESS = (SERVER, PORT)
-
 LIST_IP = queue.Queue()
 DM = False
 EXPORT = False
@@ -16,6 +15,8 @@ server.bind(ADDRESS)
 
 connections = []
 ip_addresses = []
+
+pending_dm_lock = threading.Lock()
 
 msg = b""
 
@@ -71,33 +72,31 @@ def handle_client(conn, addr):
 
                 if 0 <= index < len(connections):
                     conn_ip = connections[index]
+
                     DM_REQUEST = f"\nDM REQUEST From {ip_addresses[index]}. Press Enter and then Y/N to Accept or Deny"
                     conn_ip.send(DM_REQUEST.encode("utf-8"))
 
-                    print(connections[index])
+                    print(f'CONN_IP: {conn_ip}')
+
                     target_socket = connections[index]
+
+                    print(f'TARGET SOCKET: {target_socket}')
+
 
                     #DEBUG
                     print(target_socket)
                     print(f"Conn: {conn}")
                     print(f"CONNECTIONS DM_IP: {connections[int(dm_ip)]}")
 
-                    print("waiting for response...")
-                    msg = conn.recv(1024)
-                    msg.decode("utf-8")
-                
-                    # LATER WORK ON SENDING IP
-                    # if target_socket == connections[int(dm_ip)] and msg == b"y":
-                    #     print("Accepted")
-                    #     msg = conn.recv(1024)
-                    #     accepted_dm_socket = msg.decode('utf-8')
-                        
-                    #     print(f"\nSERVER AND PORT: {accepted_dm_socket}")
-                        
-                    #     ip_send = f"10.0.0.128 IP: {ip_addresses[index]}"
+                    data = conn.recv(1024)
 
-                    #     conn_ip.send(ip_send.encode("utf-8"))
+                    if ip_addresses[index] in connections:
+                        connections
 
+                    if target_socket == connections[index] and response == b"y":
+                        print("TRUE")
+                    else:
+                        print("REJECTED")
 
 
         except ConnectionResetError or ConnectionAbortedError:
@@ -110,7 +109,10 @@ def handle_client(conn, addr):
             print(f"{addr[0]} Disconnected...")
             
             return
-            
+
+
+     
+    
 def broadcast():
 
     while True:
