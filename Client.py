@@ -67,6 +67,7 @@ def start():
 
 
 def receive():
+    global client
     while True:
         data = client.recv(1024)
         data = data.decode("utf-8")
@@ -83,31 +84,30 @@ def receive():
                 
                 DM.test()
                 client.send(dm_request.encode("utf-8"))
+
+                client.close()
+
+                print(f"Connecting to DM with...")
+
             else:
                 print("FALSE")
+
         if "SERVER: DM |" in data:
             parts = data.split("|")
             dm_ip = parts[1]
             print(dm_ip)
+            client.close()
+            client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+
+            print(f"Connecting to {dm_ip}...")
+
+            client.connect((dm_ip, 2009))
+
+
         else:
             print(f"\n{color}\n{data}\n")
 
-
-            # if server_ip.get() in data:
-            #     data.split(":")
-            #     data = data.split[0]
-
-            #     if data == "YES":
-            #         print("Waiting for Response...")
-            #         data = client.recv(1024)
-        
-
-        
-
-
-
-        
-        
 
 
 
