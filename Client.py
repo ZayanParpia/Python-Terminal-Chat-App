@@ -3,6 +3,8 @@ import time
 import threading
 import random
 import DM
+import queue
+
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 colors = {
@@ -51,7 +53,7 @@ def start():
         receive_messages.start()
         
         msg = input()
-        
+
         if msg == "!CLOSE":
             client.close()
             break
@@ -70,7 +72,7 @@ def receive():
         data = data.decode("utf-8")
         sender_ip, sender_port = client.getpeername()
 
-
+        #DM HANDLE
         if "DM REQUEST" in data:
             
             print(f"\n{color}\n{data}\n")
@@ -78,12 +80,23 @@ def receive():
             dm_request = input("Y OR N: ").lower()
             
             if dm_request == "y":
-                # SERVER = "0.0.0.0"
-                # PORT = 2009
+                
                 DM.test()
                 client.send(dm_request.encode("utf-8"))
             else:
                 print("FALSE")
+
+
+            # if server_ip.get() in data:
+            #     data.split(":")
+            #     data = data.split[0]
+
+            #     if data == "YES":
+            #         print("Waiting for Response...")
+            #         data = client.recv(1024)
+        
+
+        
 
 
 

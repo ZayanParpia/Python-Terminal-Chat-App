@@ -68,35 +68,27 @@ def handle_client(conn, addr):
                 print(dm_ip)
                 index = int(dm_ip)
 
-                print(f"{type(index)}: {index}")
-
                 if 0 <= index < len(connections):
                     conn_ip = connections[index]
+
+                    
 
                     DM_REQUEST = f"\nDM REQUEST From {ip_addresses[index]}. Press Enter and then Y/N to Accept or Deny"
                     conn_ip.send(DM_REQUEST.encode("utf-8"))
 
-                    print(f'CONN_IP: {conn_ip}')
-
                     target_socket = connections[index]
 
-                    print(f'TARGET SOCKET: {target_socket}')
-
-
-                    #DEBUG
-                    print(target_socket)
-                    print(f"Conn: {conn}")
-                    print(f"CONNECTIONS DM_IP: {connections[int(dm_ip)]}")
-
-                    data = conn.recv(1024)
-
-                    if ip_addresses[index] in connections:
-                        connections
-
-                    if target_socket == connections[index] and response == b"y":
+                    response = connections[index].recv(1024)
+                    
+                    if response == b"y":
                         print("TRUE")
+                        print(conn_ip)
                     else:
                         print("REJECTED")
+                    # if target_socket == connections[index] and response == b"y":
+                    #     print("TRUE")
+                    # else:
+                    #     print("REJECTED")
 
 
         except ConnectionResetError or ConnectionAbortedError:

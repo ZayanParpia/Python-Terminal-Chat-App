@@ -94,7 +94,7 @@ NEXT STEPS FOR NOV 27
 
 Work on DM.py so that, it allows you to send back and foward
 
-Then work on redirecting connection to that ip 
+Then work on redirecting connection to that ip
 
 Then Going back to main server
 
@@ -122,6 +122,8 @@ Cant message forge and cause DM requests
 
 
 
+User cant type Server: 
+
 FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
 
 
@@ -139,4 +141,14 @@ DM REJECT
 
 
 Remove Index of ip\_addresses when disconnect by finding out what index they were on the connections
+
+
+
+AFTER LOGIC
+
+GUI
+
+
+
+
 
