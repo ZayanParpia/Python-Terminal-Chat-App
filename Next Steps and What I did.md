@@ -94,6 +94,22 @@ NEXT STEPS FOR NOV 27
 
 Work on DM.py so that, it allows you to send back and foward
 
+
+
+
+
+NEXT STEPS FOR NOV 28
+
+DM response worked well, now make it so that it sends the ip and the port to the init ip and it auto connects and make it send by server where server says
+
+
+
+SERVER IP: CONNECTING TO IP AND PORT OF DM SOCKET
+
+This commands it to take the ip and port by splitting | and connecting
+
+
+
 Then work on redirecting connection to that ip
 
 Then Going back to main server
@@ -103,6 +119,8 @@ Then Only allowing that IP
 Then Encrypted
 
 \-----------------
+
+
 
 
 
@@ -122,7 +140,7 @@ Cant message forge and cause DM requests
 
 
 
-User cant type Server: 
+
 
 FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
 
@@ -147,8 +165,4 @@ Remove Index of ip\_addresses when disconnect by finding out what index they wer
 AFTER LOGIC
 
 GUI
-
-
-
-
 

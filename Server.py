@@ -82,7 +82,9 @@ def handle_client(conn, addr):
                     
                     if response == b"y":
                         print("TRUE")
-                        print(conn_ip)
+                        dm_send = f"SERVER: DM |{ip_addresses[index]}"
+                        conn.send(dm_send.encode("utf-8"))
+                        print("DONE")
                     else:
                         print("REJECTED")
                     # if target_socket == connections[index] and response == b"y":

@@ -85,6 +85,12 @@ def receive():
                 client.send(dm_request.encode("utf-8"))
             else:
                 print("FALSE")
+        if "SERVER: DM |" in data:
+            parts = data.split("|")
+            dm_ip = parts[1]
+            print(dm_ip)
+        else:
+            print(f"\n{color}\n{data}\n")
 
 
             # if server_ip.get() in data:
@@ -100,8 +106,8 @@ def receive():
 
 
 
-        print(f"SENT FROM SERVER?: {sender_ip}")
-        print(f"\n{color}\n{data}\n")
+        
+        
 
 
 
