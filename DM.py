@@ -1,12 +1,17 @@
 import socket
 import datetime
 import queue
-
+import threading
 
 def test():
+    global server
+
     SERVER = "0.0.0.0"
     PORT = 2009
+    
     ADDRESS = (SERVER, PORT)
+
+    print("TEST")
 
     msg_queue = queue.Queue()
 
@@ -21,34 +26,21 @@ def test():
 
     server.listen()
 
-    print(server)
-
-    print(server.getsockname())
-
     conn, addr = server.accept()
-    with conn:
-        print(f"Connected by {addr[0]} on port {addr[1]}")
-        while True:
-            data = conn.recv(1024)  # Read from conn, not s
-            if not data:
-                break
-            conn.sendall(data)  # Reply using conn
+
+    print(f"Connected by {addr[0]} on port {addr[1]}")
+    threading.Thread(target=receive, args=(conn,), daemon=True).start()
+
+    while True:
+        msg = input("TEST ENTER: ")
+        conn.sendall(msg.encode("utf-8"))
 
 
-# def handle_dm(conn, addr):
-#     try:
-#         msg = conn.recv(1024)
 
-#         msg_queue.put(msg.decode("utf-8"))
-
-#         store_ip.put(addr[0])
-
-#         timestamp.put(datetime.now())
-
-#         print(f"{addr[0]}: {msg.decode()}")
-#     except:
-#         pass
-
+        
+def receive(conn):
+    while data := conn.recv(1024):
+        print(data.decode("utf-8"))
 
 
 if __name__ == "__main__":

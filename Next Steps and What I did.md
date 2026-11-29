@@ -110,7 +110,15 @@ This commands it to take the ip and port by splitting | and connecting
 
 
 
-Then work on redirecting connection to that ip
+
+
+
+
+NEXT STEPS FOR NOV 29
+
+
+
+&#x20;work on redirecting connection to that ip and sending message that your on dm
 
 Then Going back to main server
 

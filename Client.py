@@ -6,7 +6,6 @@ import DM
 import queue
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
 colors = {
     "red": "\033[31m",
     "green": "\033[32m",
@@ -49,19 +48,22 @@ def start():
 
 
     while True:
-        receive_messages = threading.Thread(target=receive, daemon=True)
-        receive_messages.start()
-        
-        msg = input()
+        try:
+            receive_messages = threading.Thread(target=receive, daemon=True)
+            receive_messages.start()
+            
+            msg = input()
 
-        if msg == "!CLOSE":
-            client.close()
-            break
-        elif msg == "!DM":
-            client.send(msg.encode('utf-8'))
-            print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
-        else:
-            client.send(msg.encode('utf-8'))
+            if msg == "!CLOSE":
+                client.close()
+                break
+            elif msg == "!DM":
+                client.send(msg.encode('utf-8'))
+                print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
+            else:
+                client.send(msg.encode('utf-8'))
+        except OSError:
+            return
 
             
 
@@ -69,9 +71,12 @@ def start():
 def receive():
     global client
     while True:
-        data = client.recv(1024)
-        data = data.decode("utf-8")
-        sender_ip, sender_port = client.getpeername()
+        try:
+            data = client.recv(1024)
+            data = data.decode("utf-8")
+            sender_ip, sender_port = client.getpeername()
+        except ConnectionAbortedError:
+            return
 
         #DM HANDLE
         if "DM REQUEST" in data:
@@ -81,14 +86,13 @@ def receive():
             dm_request = input("Y OR N: ").lower()
             
             if dm_request == "y":
-                
-                DM.test()
                 client.send(dm_request.encode("utf-8"))
-
+                print(f"Connecting to DM with...")
                 client.close()
 
-                print(f"Connecting to DM with...")
-
+                DM.test()
+                break
+                   
             else:
                 print("FALSE")
 
@@ -98,8 +102,7 @@ def receive():
             print(dm_ip)
             client.close()
             client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-
+            
             print(f"Connecting to {dm_ip}...")
 
             client.connect((dm_ip, 2009))
