@@ -2,9 +2,8 @@ import socket
 import datetime
 import queue
 import threading
-from Client import message
+from datetime import datetime
 
-ip_address = queue.Queue()
 
 def test():
     global server
@@ -30,21 +29,24 @@ def test():
     server.listen()
 
     conn, addr = server.accept()
-    ip_address.put(addr)
 
     print(f"Connected by {addr[0]} on port {addr[1]}")
-    threading.Thread(target=receive, args=(conn), daemon=True).start()
+    threading.Thread(target=receive, args=(conn, addr[0]), daemon=True).start()
 
     while True:
-        conn.sendall(message.encode("utf-8"))
+        msg = input("TEST ENTER: ")
+        conn.sendall(msg.encode("utf-8"))
 
 
 
         
-def receive(conn):
-    while True:
-        data = conn.recv(1024)
-        print(f"{ip_address[0]}: {data.decode("utf-8")}")
+def receive(conn, peer_addr):
+    while data := conn.recv(1024):
+        timestamp = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
+
+
+        print(peer_addr)
+        print(f"{peer_addr}: {data.decode("utf-8")} | {timestamp}")
 
 
 if __name__ == "__main__":
