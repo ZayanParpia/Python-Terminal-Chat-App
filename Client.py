@@ -16,7 +16,7 @@ colors = {
 }
 print("Available colours:", ", ".join(colors.keys()))
 
-
+message = queue.Queue()
 while True:
     try:
         choice = input("Choose one colour: ").lower()
@@ -46,13 +46,15 @@ def start():
     
     print(f"Connceted to {server}...")
 
-
+    receive_messages = threading.Thread(target=receive, daemon=True)
+    receive_messages.start()
+    
     while True:
         try:
-            receive_messages = threading.Thread(target=receive, daemon=True)
-            receive_messages.start()
+
             
             msg = input()
+            message.put(msg)
 
             if msg == "!CLOSE":
                 client.close()
@@ -64,8 +66,7 @@ def start():
                 client.send(msg.encode('utf-8'))
         except OSError:
             return
-
-            
+          
 
 
 def receive():
@@ -74,7 +75,7 @@ def receive():
         try:
             data = client.recv(1024)
             data = data.decode("utf-8")
-            sender_ip, sender_port = client.getpeername()
+            #sender_ip, sender_port = client.getpeername()
         except ConnectionAbortedError:
             return
 
@@ -88,9 +89,11 @@ def receive():
             if dm_request == "y":
                 client.send(dm_request.encode("utf-8"))
                 print(f"Connecting to DM with...")
+                
+                DM.test()
                 client.close()
 
-                DM.test()
+
                 break
                    
             else:
@@ -101,11 +104,15 @@ def receive():
             dm_ip = parts[1]
             print(dm_ip)
             client.close()
-            client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             
-            print(f"Connecting to {dm_ip}...")
-
+            client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             client.connect((dm_ip, 2009))
+
+            #DM_RECV.start()
+            
+            print(f"Connected to {dm_ip}...")
+
+            
 
 
         else:

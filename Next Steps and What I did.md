@@ -114,11 +114,13 @@ This commands it to take the ip and port by splitting | and connecting
 
 
 
-NEXT STEPS FOR NOV 29
+NEXT STEPS FOR NOV 29, 30
 
 
 
 &#x20;work on redirecting connection to that ip and sending message that your on dm
+
+RIght now im trying to get a test msg to allow me to send continuously to the server, its not showing up  
 
 Then Going back to main server
 
