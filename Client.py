@@ -17,6 +17,8 @@ colors = {
 print("Available colours:", ", ".join(colors.keys()))
 
 
+msg_send = True
+
 while True:
     try:
         choice = input("Choose one colour: ").lower()
@@ -46,22 +48,28 @@ def start():
     
     print(f"Connceted to {server}...")
 
-
+    receive_messages = threading.Thread(target=receive, daemon=True)
+    receive_messages.start()
     while True:
         try:
-            receive_messages = threading.Thread(target=receive, daemon=True)
-            receive_messages.start()
             
-            msg = input()
+            
+            print(f"msg_send status : {msg_send}")
+            if msg_send == True:
 
-            if msg == "!CLOSE":
-                client.close()
-                break
-            elif msg == "!DM":
-                client.send(msg.encode('utf-8'))
-                print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
-            else:
-                client.send(msg.encode('utf-8'))
+                msg = input("ENTER MESSAGE SERVER DELETE LATER: ")
+                
+                if msg == "!CLOSE":
+                    client.close()
+                    break
+                elif msg == "!DM":
+                    client.send(msg.encode('utf-8'))
+                    print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
+                else:
+                    client.send(msg.encode('utf-8'))
+            elif msg_send == False:
+                print("MSG DISABLE")
+
         except OSError:
             return
 
@@ -70,11 +78,11 @@ def start():
 
 def receive():
     global client
+    global msg_send 
     while True:
         try:
             data = client.recv(1024)
             data = data.decode("utf-8")
-            sender_ip, sender_port = client.getpeername()
         except ConnectionAbortedError:
             return
 
@@ -87,11 +95,18 @@ def receive():
             
             if dm_request == "y":
                 client.send(dm_request.encode("utf-8"))
-                print(f"Connecting to DM with...")
-                #client.close()
+                msg_send = False
+                client.close()
 
                 DM.test()
+                
+                print(f"Connecting to DM with...")
                 break
+        
+
+                
+                print(f"msg_send status after y : {msg_send}")
+                
                    
             else:
                 print("FALSE")

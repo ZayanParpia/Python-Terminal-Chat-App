@@ -126,9 +126,13 @@ NEXT STEPS FOR Dec 1
 
 
 
-Make it so that DM receiver goes on DM aswell  
+Make it so that DM receiver goes on DM aswell
 
 
+
+NEXT STEPS FOR Dec 2
+
+Make it so that, disconnection takes place 
 
 
 
@@ -160,7 +164,7 @@ Cant message forge and cause DM requests
 
 
 
-
+Format of DM sending date and message on end
 
 FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
 
