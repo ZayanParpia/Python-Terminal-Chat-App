@@ -5,6 +5,8 @@ import threading
 from datetime import datetime
 import time
 
+welcome = "HELLO!"
+
 def test():
     global server
 
@@ -28,23 +30,19 @@ def test():
 
     server.listen()
 
-    threading.Thread(target=join_self, daemon=True).start()
+    # threading.Thread(target=join_self, daemon=True).start()
 
     conn, addr = server.accept()
+    conn.send(welcome.encode("utf-8"))
 
     print(f"Connected by {addr[0]} on port {addr[1]}")
     threading.Thread(target=receive, args=(conn, addr[0]), daemon=True).start()
 
-    # while True:
-    #     msg = input("DM ENTER: ")
-    #     conn.sendall(msg.encode("utf-8"))
-
-    threading.Event().wait()
+    while True:
+        msg = input("DM ENTER: ")
+        conn.sendall(msg.encode("utf-8"))
 
 
-
-
-        
 def receive(conn, peer_addr):
     while data := conn.recv(1024):
         timestamp = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
@@ -53,16 +51,16 @@ def receive(conn, peer_addr):
         print(peer_addr)
         print(f"{peer_addr}: {data.decode("utf-8")} | {timestamp}")
 
-def join_self(): 
+# def join_self(): 
     
-    client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    client.connect(("10.0.0.128", 2009))
-    print("CONNECTED TO DM SERVER")
+#     client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+#     client.connect(("10.0.0.128", 2009))
+#     print("CONNECTED TO DM SERVER")
 
-    threading.Thread(target=receive, args=(client, "server"), daemon=True).start()
+#     threading.Thread(target=receive, args=(client, "server"), daemon=True).start()
 
-    while True:
+#     while True:
        
-        client.sendall(input().encode("utf-8"))
+#         client.sendall(input().encode("utf-8"))
 if __name__ == "__main__":
     test()

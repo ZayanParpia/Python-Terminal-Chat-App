@@ -16,7 +16,7 @@ colors = {
 }
 print("Available colours:", ", ".join(colors.keys()))
 
-
+start_timer = False
 msg_send = True
 
 while True:
@@ -32,6 +32,8 @@ while True:
         print("Invalid Color, Try Again")
 
 def start():
+    global start_timer
+
     while True:
         try:
             server = str(input('Enter Server IP: '))
@@ -55,25 +57,32 @@ def start():
             
             
             print(f"msg_send status : {msg_send}")
-            if msg_send == True:
 
-                msg = input("ENTER MESSAGE SERVER DELETE LATER: ")
+            msg = input("ENTER MESSAGE SERVER DELETE LATER: ")
                 
-                if msg == "!CLOSE":
-                    client.close()
-                    break
-                elif msg == "!DM":
-                    client.send(msg.encode('utf-8'))
-                    print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
-                else:
-                    client.send(msg.encode('utf-8'))
-            elif msg_send == False:
+            if msg == "!CLOSE":
+                client.close()
+                break
+            elif msg == "!DM":
+                client.send(msg.encode('utf-8'))
+                print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
+            else:
+                client.send(msg.encode('utf-8'))
+            if not msg_send:
                 print("MSG DISABLE")
+                start_timer = True
+
+            if start_timer == True:
+                    while True:
+                        time.sleep(0.5)
+
+    
+                
 
         except OSError:
-            return
+            pass
+            #return
 
-            
 
 
 def receive():
@@ -81,8 +90,11 @@ def receive():
     global msg_send 
     while True:
         try:
-            data = client.recv(1024)
-            data = data.decode("utf-8")
+            if msg_send == True:
+                data = client.recv(1024)
+                data = data.decode("utf-8")
+            else:
+                print("Recv is now disabled")
         except ConnectionAbortedError:
             return
 
@@ -96,14 +108,12 @@ def receive():
             if dm_request == "y":
                 client.send(dm_request.encode("utf-8"))
                 msg_send = False
-                client.close()
-
+                
                 DM.test()
+
+                client.close()
                 
                 print(f"Connecting to DM with...")
-                break
-        
-
                 
                 print(f"msg_send status after y : {msg_send}")
                 

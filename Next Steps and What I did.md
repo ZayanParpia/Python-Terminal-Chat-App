@@ -132,7 +132,17 @@ Make it so that DM receiver goes on DM aswell
 
 NEXT STEPS FOR Dec 2
 
-Make it so that, disconnection takes place 
+Make it so that, disconnection takes place
+
+
+
+NEXT STEPS FOR Dec 3
+
+
+
+Make it so that RECV works for both endpoints and they both get recv. Make a recv python file for it aswell for init to recv stuff instead of it being inside the client.py
+
+
 
 
 

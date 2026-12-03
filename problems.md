@@ -18,3 +18,13 @@ Nov 27, 2026
 
 DM not being sent
 
+
+
+Dec 2, 2026
+
+
+
+DM NOT WORKING
+
+
+
