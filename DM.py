@@ -49,7 +49,7 @@ def receive(conn, peer_addr):
 
 
         print(peer_addr)
-        print(f"{peer_addr}: {data.decode("utf-8")} | {timestamp}")
+        print(f"{peer_addr} | {timestamp}: {data.decode("utf-8")}")
 
 # def join_self(): 
     

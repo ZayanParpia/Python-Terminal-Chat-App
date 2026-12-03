@@ -144,11 +144,19 @@ Make it so that RECV works for both endpoints and they both get recv. Make a rec
 
 
 
+NEXT STEPS FOR Dec 4
+
+Make it so that the server prompt dosent come up anymore
+
+
+
+Then Only allowing that IP
+
 
 
 Then Going back to main server
 
-Then Only allowing that IP
+
 
 Then Encrypted
 
@@ -170,11 +178,9 @@ It shows ip and port on server up front
 
 
 
-Cant message forge and cause DM requests
-
-
-
 Format of DM sending date and message on end
+
+
 
 FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
 

@@ -59,26 +59,26 @@ def start():
     while True:
         try:
             
-            
-            print(f"msg_send status : {msg_send}")
+            if msg_send == True:
+                print(f"msg_send status : {msg_send}")
 
-            msg = input("ENTER MESSAGE SERVER DELETE LATER: ")
-                
-            if msg == "!CLOSE":
-                client.close()
-                break
-            elif msg == "!DM":
-                client.send(msg.encode('utf-8'))
-                print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
-            else:
-                client.send(msg.encode('utf-8'))
-            if not msg_send:
-                print("MSG DISABLE")
-                start_timer = True
+                msg = input("ENTER MESSAGE SERVER DELETE LATER: ")
+                    
+                if msg == "!CLOSE":
+                    client.close()
+                    break
+                elif msg == "!DM":
+                    client.send(msg.encode('utf-8'))
+                    print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
+                else:
+                    client.send(msg.encode('utf-8'))
+                if not msg_send:
+                    print("MSG DISABLE")
+                    start_timer = True
 
-            if start_timer == True:
-                    while True:
-                        time.sleep(0.5)
+                if start_timer == True:
+                        while True:
+                            time.sleep(0.5)
 
     
                 
@@ -126,13 +126,22 @@ def receive():
                 print("FALSE")
 
         if "SERVER: DM |" in data:
+
+            msg_send = False
+
             parts = data.split("|")
+
             dm_ip = parts[1]
+
             print(dm_ip)
+
             dm_recv.put(dm_ip)
+
             client.close()
 
             DM_RECEIVE.start(dm_ip)
+
+            
 
             # client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             

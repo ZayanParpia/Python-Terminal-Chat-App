@@ -17,6 +17,7 @@ def start(dm_ip):
         try:
 
             msg = input("ENTER MESSAGE DM: ")
+            dm_socket.send(msg.encode("utf-8"))
                 
             if msg == "!CLOSE":
                 dm_socket.close()
@@ -40,4 +41,3 @@ def receive():
         data = data.decode("utf-8")
 
         print(f"DM SENT {data}")
-
