@@ -4,6 +4,7 @@ import threading
 import random
 import DM
 import queue
+import DM_RECEIVE
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 colors = {
@@ -16,7 +17,10 @@ colors = {
 }
 print("Available colours:", ", ".join(colors.keys()))
 
+dm_recv = queue.Queue()
+
 start_timer = False
+
 msg_send = True
 
 while True:
@@ -125,12 +129,16 @@ def receive():
             parts = data.split("|")
             dm_ip = parts[1]
             print(dm_ip)
+            dm_recv.put(dm_ip)
             client.close()
-            client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            
-            print(f"Connecting to {dm_ip}...")
 
-            client.connect((dm_ip, 2009))
+            DM_RECEIVE.start(dm_ip)
+
+            # client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            
+            # print(f"Connecting to {dm_ip}...")
+
+            # client.connect((dm_ip, 2009))
 
 
         else:
