@@ -2,6 +2,7 @@ import socket
 import threading
 from datetime import datetime
 import queue
+import os
 
 dm_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
@@ -27,8 +28,8 @@ def start(dm_ip):
             print(f"YOU | {now}: {msg} ")
             
                 
-            if msg == "!CLOSE":
-                dm_socket.close()
+            if msg == "!CLOSE" or msg == b"":
+                os._exit(0)
                 break
     
                 

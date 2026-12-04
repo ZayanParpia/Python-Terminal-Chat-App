@@ -45,6 +45,7 @@ def start():
             port = int(input('Enter Port: '))
 
             client.connect((server, port))
+
             
             break
         
@@ -112,10 +113,12 @@ def receive():
             if dm_request == "y":
                 client.send(dm_request.encode("utf-8"))
                 msg_send = False
+
+                client.close()
                 
                 DM.test()
 
-                client.close()
+                
                 
                 print(f"Connecting to DM with...")
                 

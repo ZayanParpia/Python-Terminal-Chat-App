@@ -4,6 +4,7 @@ import queue
 import threading
 from datetime import datetime
 import time
+import os
 
 welcome = "HELLO!"
 
@@ -41,6 +42,12 @@ def test():
     while True:
         msg = input("DM ENTER: ")
         conn.sendall(msg.encode("utf-8"))
+        print(f"YOU | {datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")} : {msg}")
+
+        if msg == "!CLOSE" or msg == b"":
+            
+            os._exit(0)
+            break
 
 
 def receive(conn, peer_addr):
@@ -51,16 +58,6 @@ def receive(conn, peer_addr):
         print(peer_addr)
         print(f"{peer_addr} | {timestamp}: {data.decode("utf-8")}")
 
-# def join_self(): 
-    
-#     client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-#     client.connect(("10.0.0.128", 2009))
-#     print("CONNECTED TO DM SERVER")
 
-#     threading.Thread(target=receive, args=(client, "server"), daemon=True).start()
-
-#     while True:
-       
-#         client.sendall(input().encode("utf-8"))
 if __name__ == "__main__":
     test()
