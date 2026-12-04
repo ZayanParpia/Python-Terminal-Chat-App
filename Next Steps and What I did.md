@@ -146,7 +146,9 @@ Make it so that RECV works for both endpoints and they both get recv. Make a rec
 
 NEXT STEPS FOR Dec 4
 
-Make it so that the server prompt dosent come up anymore
+
+
+Format Message sends and all
 
 
 

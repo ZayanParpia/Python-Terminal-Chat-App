@@ -1,7 +1,11 @@
 import socket 
 import threading
+from datetime import datetime
+import queue
 
 dm_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+ip_address = queue.Queue()
 
 
 def start(dm_ip):
@@ -9,6 +13,7 @@ def start(dm_ip):
             
     
     print(f"Connceted to {dm_ip}...")
+    ip_address.put(dm_ip)
 
     receive_messages = threading.Thread(target=receive, daemon=True)
     receive_messages.start()
@@ -16,8 +21,11 @@ def start(dm_ip):
     while True:
         try:
 
-            msg = input("ENTER MESSAGE DM: ")
+            msg = input()
             dm_socket.send(msg.encode("utf-8"))
+            now = datetime.now().strftime("%I:%M:%S %p")
+            print(f"YOU | {now}: {msg} ")
+            
                 
             if msg == "!CLOSE":
                 dm_socket.close()
@@ -37,7 +45,10 @@ def receive():
     while True:
 
         data = dm_socket.recv(1024)
+        now = datetime.now().strftime("%I:%M:%S %p")
+
 
         data = data.decode("utf-8")
-
-        print(f"DM SENT {data}")
+        
+        
+        print(f"DM USER | {now}: {data} ")
