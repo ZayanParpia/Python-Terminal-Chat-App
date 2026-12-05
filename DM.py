@@ -40,14 +40,17 @@ def test():
     threading.Thread(target=receive, args=(conn, addr[0]), daemon=True).start()
 
     while True:
-        msg = input("ENTER DM MESSAGE: ")
-        conn.sendall(msg.encode("utf-8"))
-        print(f"YOU | {datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")} : {msg}")
+        try:
+            msg = input("\nENTER DM MESSAGE: ")
+            conn.sendall(msg.encode("utf-8"))
+            print(f"\nYOU | {datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")} : {msg}")
 
-        if msg == "!CLOSE" or msg == b"":
-            
+            if msg == "!CLOSE" or msg == b"":
+                
+                os._exit(0)
+                break
+        except KeyboardInterrupt:
             os._exit(0)
-            break
 
 
 def receive(conn, peer_addr):
@@ -56,7 +59,7 @@ def receive(conn, peer_addr):
 
 
         print(peer_addr)
-        print(f"{peer_addr} | {timestamp}: {data.decode("utf-8")}")
+        print(f"\n{peer_addr} | {timestamp}: {data.decode("utf-8")}")
 
 
 if __name__ == "__main__":

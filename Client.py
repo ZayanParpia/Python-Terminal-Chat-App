@@ -81,6 +81,7 @@ def start():
                 msg = input("ENTER MESSAGE TO SERVER: ")
                     
                 if msg == "!CLOSE":
+                    client.send(msg.encode("utf-8"))
                     client.close()
                     break
                 elif msg == "!DM":

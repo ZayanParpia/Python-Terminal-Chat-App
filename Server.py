@@ -3,6 +3,9 @@ import threading
 import queue
 from datetime import datetime
 import os
+import tkinter as tk
+from tkinter import ttk
+from tkinter import messagebox
 
 folder = "EXPORT"
 os.makedirs(folder, exist_ok=True)
@@ -57,7 +60,13 @@ def handle_client(conn, addr):
             print(f"{addr[0]}: {msg.decode()}")
 
             if msg == b"!CLOSE" or msg == b"":
+                remove_ip = connections.index(conn)
+                print(ip_addresses)
+                print(f"REMOVE IP VAR: {remove_ip}")
+
                 connections.remove(conn)
+                ip_addresses.pop(remove_ip)
+                print(ip_addresses)
                 conn.close()
                 
                 print(f"{addr[0]} Disconnected...")
@@ -67,7 +76,6 @@ def handle_client(conn, addr):
                 for index, element in enumerate(ip_addresses):
                     ips = f"[{index}]: {element}"
 
-                #ips = "\n".join(ip for ip in ip_addresses)
                     ip_message = ips + " is Connected..."
                     conn.send(ip_message.encode("utf-8"))
             
@@ -107,7 +115,6 @@ def handle_client(conn, addr):
 
 
         except ConnectionResetError or ConnectionAbortedError:
-
             connections.remove(conn)
             
 

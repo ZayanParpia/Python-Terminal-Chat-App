@@ -166,6 +166,24 @@ Clean things like sockets and all
 
 FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
 
+
+
+Format of DM sending date and message on end
+
+
+
+Export
+
+
+
+!DM with nothing
+
+
+
+Fix it so you dont have to press enter before you type y/n
+
+
+
 \-----------------
 
 
@@ -176,19 +194,9 @@ FIXES/UPGRADES
 
 Encrypted
 
-!DM with nothing
 
 
-
-Format of DM sending date and message on end
-
-
-
-
-
-Fix it so you dont have to press enter before you type y/n
-
-
+Exports in DM aswell
 
 
 
@@ -196,11 +204,13 @@ Remove Index of ip\_addresses when disconnect by finding out what index they wer
 
 
 
-Export
+Closes with Grace
 
 
 
 AFTER LOGIC
 
-GUI
+GUI Twice a week sessions for python
+
+
 

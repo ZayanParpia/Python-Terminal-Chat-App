@@ -25,7 +25,7 @@ def start(dm_ip):
             msg = input("ENTER DM MESSAGE: ")
             dm_socket.send(msg.encode("utf-8"))
             now = datetime.now().strftime("%I:%M:%S %p")
-            print(f"YOU | {now}: {msg} ")
+            print(f"\nYOU | {now}: {msg} ")
             
                 
             if msg == "!CLOSE" or msg == b"":
@@ -52,4 +52,4 @@ def receive():
         data = data.decode("utf-8")
         
         
-        print(f"DM USER | {now}: {data} ")
+        print(f"\nDM USER | {now}: {data} ")
