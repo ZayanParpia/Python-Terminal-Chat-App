@@ -164,6 +164,8 @@ Clean things like sockets and all
 
 
 
+FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
+
 \-----------------
 
 
@@ -181,8 +183,6 @@ Encrypted
 Format of DM sending date and message on end
 
 
-
-FIX DM REQUEST WITHOUT INDEX AND IT GOES TO EVERYONE
 
 
 

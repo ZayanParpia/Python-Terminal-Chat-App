@@ -78,7 +78,7 @@ def start():
             if msg_send == True:
                 print(f"msg_send status : {msg_send}")
 
-                msg = input("ENTER MESSAGE SERVER DELETE LATER: ")
+                msg = input("ENTER MESSAGE TO SERVER: ")
                     
                 if msg == "!CLOSE":
                     client.close()
@@ -86,6 +86,8 @@ def start():
                 elif msg == "!DM":
                     client.send(msg.encode('utf-8'))
                     print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
+                elif msg == "!DM:":
+                    print("You can't send just !DM: to the server, choose an IP to DM using !LIST and !DM:[INDEX]")
                 else:
                     client.send(msg.encode('utf-8'))
                 if not msg_send:
@@ -140,7 +142,7 @@ def receive():
                 
                 print(f"Connecting to DM with...")
                 
-                print(f"msg_send status after y : {msg_send}")
+                #print(f"msg_send status after y : {msg_send}")
                 
                    
             else:
