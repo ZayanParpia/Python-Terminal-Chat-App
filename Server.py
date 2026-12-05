@@ -2,9 +2,22 @@ import socket
 import threading
 import queue
 from datetime import datetime
+import os
 
-SERVER = "10.0.0.128"
+folder = "EXPORT"
+os.makedirs(folder, exist_ok=True)
+
+file_path = os.path.join(folder, "EXPORT.md")
+
+if os.path.exists(file_path):
+  today = datetime.now().strftime("%Y-%m-%d")
+  file_path = os.path.join(folder, f"EXPORT_{today}.md")
+
+
+
+SERVER = str(input('Enter IP: '))
 PORT = 5512
+print(f"Server Started on ip SERVER: {SERVER} \nPORT: {PORT}")
 ADDRESS = (SERVER, PORT)
 LIST_IP = queue.Queue()
 DM = False
@@ -113,6 +126,8 @@ def broadcast():
 
         time_format = timestamp.get().strftime("%Y-%m-%d %I:%M:%S %p")
         msg = f"\n{store_ip.get()} | {time_format}: {msg_queue.get()}"
+        with open(file_path, "a", encoding="utf-8") as md_file:
+            md_file.write(f"{msg}\n")
         
         for nodes in connections:
             conn = nodes

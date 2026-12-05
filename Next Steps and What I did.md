@@ -152,15 +152,17 @@ Format Message sends and all
 
 
 
-Then Only allowing that IP
+NEXT STEPS FOR Dec 5
 
 
 
-Then Going back to main server
+It shows ip and port on server up front
 
 
 
-Then Encrypted
+Clean things like sockets and all 
+
+
 
 \-----------------
 
@@ -170,11 +172,7 @@ Then Encrypted
 
 FIXES/UPGRADES
 
-
-
-It shows ip and port on server up front
-
-
+Encrypted
 
 !DM with nothing
 
@@ -192,15 +190,13 @@ Fix it so you dont have to press enter before you type y/n
 
 
 
-Formatting with DM requests
-
-
-
-DM REJECT
-
 
 
 Remove Index of ip\_addresses when disconnect by finding out what index they were on the connections
+
+
+
+Export
 
 
 

@@ -5,6 +5,21 @@ import random
 import DM
 import queue
 import DM_RECEIVE
+import os
+from datetime import datetime
+
+folder = "EXPORT"
+os.makedirs(folder, exist_ok=True)
+
+file_path = os.path.join(folder, "EXPORT.md")
+
+if os.path.exists(file_path):
+  today = datetime.now().strftime("%Y-%m-%d %H:%M")
+  file_path = os.path.join(folder, f"EXPORT_{today}.md")
+
+
+
+
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 colors = {
@@ -98,6 +113,9 @@ def receive():
             if msg_send == True:
                 data = client.recv(1024)
                 data = data.decode("utf-8")
+                with open(file_path, "a", encoding="utf-8") as md_file:
+                    md_file.write(f"{data}\n")
+
             else:
                 print("Recv is now disabled")
         except ConnectionAbortedError:
