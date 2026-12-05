@@ -76,7 +76,7 @@ def start():
         try:
             
             if msg_send == True:
-                print(f"msg_send status : {msg_send}")
+                #print(f"msg_send status : {msg_send}")
 
                 msg = input("ENTER MESSAGE TO SERVER: ")
                     
@@ -87,7 +87,11 @@ def start():
                     client.send(msg.encode('utf-8'))
                     print("1. First Type !LIST to see connected IPS to send a DM request to\n2.Then type !DM:INDEX OF IP")
                 elif msg == "!DM:":
-                    print("You can't send just !DM: to the server, choose an IP to DM using !LIST and !DM:[INDEX]")
+                    print("You can't send just !DM: to the server, choose an IP to DM using !LIST and !DM:[INDEX]...")
+                    
+                elif msg in ("SERVER: DM |", "DM REQUEST"):
+                    print("This Message is only for the server to send...")
+
                 else:
                     client.send(msg.encode('utf-8'))
                 if not msg_send:

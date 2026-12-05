@@ -22,7 +22,7 @@ def start(dm_ip):
     while True:
         try:
 
-            msg = input()
+            msg = input("ENTER DM MESSAGE: ")
             dm_socket.send(msg.encode("utf-8"))
             now = datetime.now().strftime("%I:%M:%S %p")
             print(f"YOU | {now}: {msg} ")

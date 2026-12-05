@@ -40,7 +40,7 @@ def test():
     threading.Thread(target=receive, args=(conn, addr[0]), daemon=True).start()
 
     while True:
-        msg = input("DM ENTER: ")
+        msg = input("ENTER DM MESSAGE: ")
         conn.sendall(msg.encode("utf-8"))
         print(f"YOU | {datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")} : {msg}")
 
