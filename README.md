@@ -1,224 +1,120 @@
-\# LAN Terminal Chat
+![Project diagram](Diagram.png)
 
+# 💬 LAN Terminal Chat
 
+A text-based chat application that uses TCP sockets for group messages and direct peer-to-peer messages. The server listens for group-chat clients on port `5512`. Direct messages use a separate connection on port `2009`.
 
-A text-only terminal chat app for your local network, built with Python sockets. Supports a main group chat and private DMs protected by a per-session key.
+## 🗂️ Project files
 
-
-
-\## Libraries Needed
-
-
-
-| Library | Source | Used for |
-
-|---|---|---|
-
-| `socket` | standard library | TCP connections |
-
-| `threading` | standard library | handling many clients at once, send/receive at the same time |
-
-| `datetime` | standard library | timestamps in the log |
-
-| `secrets` | standard library | generating random session keys |
-
-| `hmac` / `hashlib` | standard library | key verification and key fingerprints |
-
-| `json` | standard library | structuring messages between client and server |
-
-| `os` / `sys` | standard library | file paths, clean exit |
-
-| `cryptography` | `pip install cryptography` | encrypting the server log file (Fernet) and, optionally, the DM key exchange (X25519) |
-
-
-
-
-
-\## Commands
-
-
-
-| Command | What it does |
-
+| File or folder | Purpose |
 |---|---|
+| `Server.py` | Accepts group-chat connections, handles `!LIST` and DM requests, broadcasts messages, and exports server messages. |
+| `Client.py` | Connects to the server, sends commands and messages, receives server messages, and starts the DM flow. |
+| `DM.py` | Listens for a direct connection and sends and receives DM messages. |
+| `DM_RECEIVE.py` | Connects to the other user’s DM listener and sends and receives DM messages. |
+| `EXPORT/` | Created automatically for exported chat messages. The path is relative to the directory the script is run from. |
+| `README.md` | Project documentation. |
+| `Diagram.png` | Diagram placeholder. Add the image file to this folder. |
 
-| `!LIST` | Shows the IPs of everyone connected |
+The scripts use Python standard-library modules. `Server.py` imports `tkinter`, but does not create a GUI. No third-party packages are used by the current chat code.
 
-| `!DM` | Prompts for an IP, then sends that user a DM request |
+## 🔄 How the project flows
 
-| `!YES` / `!NO` | Accept or decline an incoming DM request |
+### 1. Start the server
 
-| `!EXIT` | Leave the DM and return to the main group chat |
+Run `Server.py`. It asks for an IP address to bind to and listens on port `5512`. For each client that connects, the server stores its socket and IP address and starts a handler thread. A separate background thread reads queued messages, writes them to the export file, and broadcasts them to connected clients.
 
+### 2. Connect clients
 
+Run `Client.py`. It asks the user to choose a terminal text color, then asks for the server IP address and port. The client starts a receiver thread while the main thread waits for keyboard input.
 
-\## Rules
+### 3. Send group messages
 
+The client encodes entered messages as UTF-8 and sends them to the server. The server queues the received text, sender IP address, and receive time. The broadcast thread formats a line with the sender IP and timestamp, appends it to the server export, and sends it to connected clients.
 
+The client also appends received server data to its own export file.
 
-\- Text only, no images or files.
+### 4. Request a direct message
 
-\- Max message size is \*\*1024 bytes\*\*. Longer messages are rejected and not sent.
+Use `!LIST` to ask the server for the connected IP addresses and their current indexes. The client prints instructions for sending a DM request when `!DM` is entered. To request a DM, send `!DM:INDEX`, replacing `INDEX` with the target’s current list index.
 
-\- Every DM message must carry the session key, otherwise the server drops it.
+The server sends a DM request to the selected client. That client is prompted to enter `y` or `n`:
 
-\- Everything is logged on the server (who, what, when) in an encrypted file.
+- If accepted, the receiving client closes its group-chat connection and starts `DM.py` as a listener on port `2009`.
+- The server sends the requester a message containing the target IP address. The requesting client closes its group-chat connection and calls `DM_RECEIVE.py` to connect to that IP on port `2009`.
+- If declined, the server sends a rejection message to the requester.
 
+### 5. Exchange direct messages
 
+`DM.py` binds to `0.0.0.0:2009`, accepts one connection, sends a `HELLO!` greeting, and starts a receiver thread. `DM_RECEIVE.py` connects to the target IP on port `2009` and starts its own receiver thread.
 
-\## Build Steps
+Each side can enter messages in the terminal. The sender writes its message to the export, and the receiver writes the received message with a timestamp and sender label. Direct messages travel over the peer connection, not through the group-chat broadcast thread.
 
+## ⌨️ Commands
 
+| Input | Current behavior |
+|---|---|
+| `!LIST` | Asks the server to send the connected IP addresses with indexes. |
+| `!DM` | Sends the text `!DM` and prints instructions for the DM request process. |
+| `!DM:INDEX` | Asks the server to send a DM request to the client at that index. |
+| `y` | Accepts a DM request when prompted. |
+| `n` | Declines a DM request when prompted. |
+| `!CLOSE` | Closes the group-chat connection. In the DM scripts, it sends the text and then exits the process. |
 
-\### 1. Project layout
+The server uses the indexes from its current connection list. Those indexes can change when clients disconnect.
 
+## 📤 Message exports
 
+The scripts create the `EXPORT/` folder if it does not exist. They append messages to files in that folder.
 
+- `Server.py` exports received group-chat payloads with the sender IP and timestamp.
+- `Client.py` exports received server data.
+- `DM.py` exports sent messages as `YOU` and received messages with the peer IP.
+- `DM_RECEIVE.py` exports sent messages as `YOU` and received messages as `DM USER`. Its DM entries include a timestamp and message.
+
+The server and DM scripts use `EXPORT.md` when it does not exist. If it already exists when a script starts, they select a date-named export file instead. `Client.py` uses a date-and-time name when `EXPORT.md` already exists.
+
+## ⏱️ Client rate limit
+
+`Client.py` starts a daemon thread that increments `rate_timer` once per second and resets it at `10`. The normal-message path checks whether `rate_limit > 6` and `rate_timer < 10`. When that condition is true, the client displays a wait message instead of sending the message. It resets `rate_limit` when `rate_timer` is `0` in that blocked path.
+
+The name `timer_seconds` is used both for a module-level value and for a function. Defining the function replaces the value bound to that name. The counter used by the rate check is `rate_timer`.
+
+## ⚠️ Error handling
+
+- `Client.py` retries the server-address prompt when `socket.gaierror` occurs.
+- The client’s main send loop catches `OSError` without displaying a message. Its receiver returns when it catches `ConnectionAbortedError`.
+- `Server.py` removes a client from its connection and IP lists when the client sends `!CLOSE`, sends an empty payload, or triggers the caught connection-reset path.
+- The server uses `except ConnectionResetError or ConnectionAbortedError`. In Python, that expression selects `ConnectionResetError`, so `ConnectionAbortedError` is not caught by that clause.
+- `DM.py` exits the process when it catches `KeyboardInterrupt`. Its receive loop stops when the socket returns an empty payload.
+- `DM_RECEIVE.py` stops receiving when the socket returns an empty payload. Its send loop catches `OSError` and ignores it.
+- File, socket, and input errors not covered by these handlers can terminate the relevant script or thread.
+
+## 🔌 Network and message details
+
+- The group-chat server port is `5512`.
+- The direct-message listener port is `2009`.
+- Messages are encoded as UTF-8 text.
+- The scripts call `recv(1024)`, which reads up to 1024 bytes per call. They do not explicitly reject longer messages or use a length-prefixed message format.
+- The current code sends plain text over TCP. It does not implement encryption, session keys, HMAC verification, or authentication.
+- Group-chat and DM connections are separate. Accepting a DM closes the client’s group-chat socket before the direct connection begins.
+
+## ▶️ Run the project
+
+Open separate terminals in the project folder.
+
+**Terminal 1, start the server:**
+
+```text
+python Server.py
 ```
 
-lan-chat/
+Enter the IP address the server should bind to.
 
-&#x20; server.py
+**Terminal 2 and later, start clients:**
 
-&#x20; client.py
-
-&#x20; protocol.py      # shared constants + message helpers
-
-&#x20; log\_viewer.py    # decrypts and prints the log
-
-&#x20; chat.log.enc     # created automatically
-
-&#x20; log.key          # created automatically (keep private)
-
-&#x20; README.md
-
+```text
+python Client.py
 ```
 
-
-
-\### 2. Define the protocol (`protocol.py`)
-
-
-
-1\. Set `MAX\_BYTES = 1024`.
-
-2\. Send messages as JSON, each prefixed with a 4-byte length so messages never get cut or merged (TCP is a stream, not packets).
-
-3\. Message types: `chat`, `list`, `dm\_request`, `dm\_accept`, `dm\_decline`, `dm\_msg`, `exit\_dm`, `error`.
-
-4\. Write `send\_msg(sock, dict)` and `recv\_msg(sock)` helpers that handle the length prefix.
-
-5\. Check `len(text.encode("utf-8")) <= MAX\_BYTES` on the client (before sending) \*\*and\*\* on the server (never trust the client).
-
-
-
-\### 3. Build the server (`server.py`)
-
-
-
-1\. Create a TCP socket, bind to `0.0.0.0` on a port (e.g. `5000`), and `listen()`.
-
-2\. For each connection, start a `threading.Thread` running a `handle\_client` function.
-
-3\. Keep a dictionary of connected clients: `{ip: socket}`, protected by a `threading.Lock`.
-
-4\. Handle incoming message types:
-
-&#x20;  - \*\*chat\*\*: broadcast to everyone in the main room.
-
-&#x20;  - \*\*list\*\*: reply with all connected IPs.
-
-&#x20;  - \*\*dm\_request\*\*: forward to the target IP and mark both users as "pending".
-
-&#x20;  - \*\*dm\_accept\*\*: generate the session key with `secrets.token\_bytes(32)`, send it to both users, set both to "in DM" mode.
-
-&#x20;  - \*\*dm\_decline\*\*: tell the requester it was declined, clear pending state.
-
-&#x20;  - \*\*dm\_msg\*\*: reject if the sender isn't in a DM or the key is missing/wrong, otherwise forward to the partner only.
-
-&#x20;  - \*\*exit\_dm\*\*: clear DM state for both users and notify them.
-
-5\. On disconnect, remove the client and end any DM they were in.
-
-
-
-\### 4. Key verification
-
-
-
-1\. Server sends each side the session key.
-
-2\. Each client shows a short fingerprint (e.g. the first 8 hex chars of `sha256(key)`), so both users can confirm they match.
-
-3\. Each client replies with a `key\_confirm` message containing an HMAC of a server-provided random challenge using the key.
-
-4\. Server checks both HMACs. If both match, the DM opens. If either fails, the DM is cancelled.
-
-5\. Every `dm\_msg` afterward includes a tag (HMAC of the message using the key). The server verifies the tag before forwarding.
-
-
-
-> \*\*Security note:\*\* if the server generates and sends the key over plain sockets, anyone sniffing the network can read it. For a stronger design, have the two clients do an X25519 key exchange (via `cryptography`) through the server, so the server never sees the key. The fingerprint check then protects against a malicious server too.
-
-
-
-\### 5. Encrypted logging
-
-
-
-1\. On first run, generate a key with `Fernet.generate\_key()` and save it to `log.key` (restrict permissions with `os.chmod(path, 0o600)`).
-
-2\. For every message, build a line: `\[2026-11-14 15:32:10] 192.168.1.5 (main): hello`.
-
-3\. Encrypt the line with `Fernet(key).encrypt(...)` and append it to `chat.log.enc`, one token per line.
-
-4\. Use a lock around log writes so threads don't interleave.
-
-5\. Decide whether to log DM contents. If DMs are meant to be private, log only metadata (who DMed whom and when).
-
-6\. Write `log\_viewer.py` to read the file, decrypt each line, and print it.
-
-
-
-\### 6. Build the client (`client.py`)
-
-
-
-1\. Ask for the server IP and connect.
-
-2\. Start a receiver thread that continuously prints incoming messages.
-
-3\. In the main thread, read input in a loop:
-
-&#x20;  - Starts with `!LIST`, `!DM`, `!YES`, `!NO`, `!EXIT` → send the matching command.
-
-&#x20;  - `!DM` → prompt for the target IP.
-
-&#x20;  - Anything else → treat as text. Reject it if over 1024 bytes.
-
-4\. Track state: `main`, `pending\_request`, `in\_dm`. Behave differently per state (e.g. only accept `!YES`/`!NO` when a request is pending).
-
-5\. In DM mode, attach the session key tag to every message.
-
-
-
-\### 7. Run it
-
-
-
-```
-
-\# On the host machine
-
-python server.py
-
-
-
-\# On every other machine on the same network
-
-python client.py
-
-```
-
-
-
+Choose a color, enter the server IP address, and enter port `5512`. The machines must be able to reach each other over the required ports.
