@@ -102,12 +102,21 @@ def handle_client(conn, addr):
                     response = connections[index].recv(1024)
                     
                     if response == b"y":
-                        print("TRUE")
+
                         dm_send = f"SERVER: DM |{ip_addresses[index]}"
                         conn.send(dm_send.encode("utf-8"))
-                        print("DONE")
+
+                    elif response == b"n":
+
+                        dm_send = "\nHe said no lol"
+                        conn.send(dm_send.encode("utf-8"))
+
+                    
                     else:
                         print("REJECTED")
+                        dm_send = "\nHe said no lol"
+                        conn.send(dm_send.encode("utf-8"))
+
                     # if target_socket == connections[index] and response == b"y":
                     #     print("TRUE")
                     # else:
@@ -115,9 +124,11 @@ def handle_client(conn, addr):
 
 
         except ConnectionResetError or ConnectionAbortedError:
+            remove_ip = connections.index(conn)
             connections.remove(conn)
-            
+            ip_addresses.pop(remove_ip)
 
+            
             conn.close()
             
             print(f"{addr[0]} Disconnected...")

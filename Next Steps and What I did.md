@@ -160,7 +160,7 @@ It shows ip and port on server up front
 
 
 
-Clean things like sockets and all 
+Clean things like sockets and all
 
 
 
@@ -184,22 +184,6 @@ Fix it so you dont have to press enter before you type y/n
 
 
 
-\-----------------
-
-
-
-
-
-FIXES/UPGRADES
-
-Encrypted
-
-
-
-Exports in DM aswell
-
-
-
 Remove Index of ip\_addresses when disconnect by finding out what index they were on the connections
 
 
@@ -208,9 +192,60 @@ Closes with Grace
 
 
 
+NEXT STEPS FOR Dec 6
+
+
+
+Exports in DM aswell ✅
+
+
+
+DM reject ✅
+
+
+
+
+
+Rate limiting
+
+
+
+Kick People from network on server
+
+
+
+Encrypted traffic
+
+
+
+Create README.md outline
+List Problems Faced
+
+
+
+Create Diagram
+
+
+
+\-----------------
+
+
+
+
+
+FIXES/UPGRADES
+
+
+
+
+
+
+
+
+
+
+
 AFTER LOGIC
 
 GUI Twice a week sessions for python
-
-
 

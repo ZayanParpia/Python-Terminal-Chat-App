@@ -8,6 +8,12 @@ import DM_RECEIVE
 import os
 from datetime import datetime
 
+rate_timer = 0
+
+
+
+timer_seconds = 0
+
 folder = "EXPORT"
 os.makedirs(folder, exist_ok=True)
 
@@ -18,6 +24,18 @@ if os.path.exists(file_path):
   file_path = os.path.join(folder, f"EXPORT_{today}.md")
 
 
+def timer_seconds():
+    global rate_timer
+    rate_timer = 0
+    while True:
+        try:
+            time.sleep(1)
+            rate_timer += 1
+
+            if rate_timer >= 10:
+                rate_timer = 0
+        except ConnectionAbortedError:
+            break
 
 
 
@@ -34,7 +52,7 @@ print("Available colours:", ", ".join(colors.keys()))
 
 dm_recv = queue.Queue()
 
-start_timer = False
+start_timer_seconds = False
 
 msg_send = True
 
@@ -51,7 +69,12 @@ while True:
         print("Invalid Color, Try Again")
 
 def start():
-    global start_timer
+    global start_timer_seconds
+    global rate_limit
+    rate_limit = 0
+
+    if rate_timer == 60:
+        rate_limit = 0
 
     while True:
         try:
@@ -69,7 +92,8 @@ def start():
             continue
     
     print(f"Connceted to {server}...")
-
+    timer_thread = threading.Thread(target=timer_seconds, daemon=True)
+    timer_thread.start()
     receive_messages = threading.Thread(target=receive, daemon=True)
     receive_messages.start()
     while True:
@@ -94,12 +118,20 @@ def start():
                     print("This Message is only for the server to send...")
 
                 else:
-                    client.send(msg.encode('utf-8'))
+                    
+                    if rate_limit > 6 and rate_timer < 10:
+                        print(f"RATE LIMITED, WAIT {10 - rate_timer} SECONDS...")
+                        if rate_timer == 0:
+                            rate_limit = 0
+                    else:
+                        client.send(msg.encode('utf-8'))
+                        rate_limit += 1
+                    
                 if not msg_send:
                     print("MSG DISABLE")
-                    start_timer = True
+                    start_timer_seconds = True
 
-                if start_timer == True:
+                if start_timer_seconds == True:
                         while True:
                             time.sleep(0.5)
 

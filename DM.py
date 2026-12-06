@@ -8,6 +8,33 @@ import os
 
 welcome = "HELLO!"
 
+def timer_seconds():
+    global rate_timer
+    rate_timer = 0
+    while True:
+        try:
+            time.sleep(1)
+            rate_timer += 1
+
+            if rate_timer >= 60:
+                rate_timer = 0
+        except ConnectionAbortedError:
+            break
+        
+folder = "EXPORT"
+os.makedirs(folder, exist_ok=True)
+
+file_path = os.path.join(folder, "EXPORT.md")
+if os.path.exists(file_path):
+    today = datetime.now().strftime("%Y-%m-%d")
+    file_path = os.path.join(folder, f"EXPORT_{today}.md")
+
+
+def export_message(sender, timestamp, message):
+    with open(file_path, "a", encoding="utf-8") as md_file:
+        md_file.write(f"\n{sender} | {timestamp}: {message}\n")
+
+
 def test():
     global server
 
@@ -43,7 +70,9 @@ def test():
         try:
             msg = input("\nENTER DM MESSAGE: ")
             conn.sendall(msg.encode("utf-8"))
-            print(f"\nYOU | {datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")} : {msg}")
+            timestamp = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
+            print(f"\nYOU | {timestamp} : {msg}")
+            export_message("YOU", timestamp, msg)
 
             if msg == "!CLOSE" or msg == b"":
                 
@@ -54,12 +83,18 @@ def test():
 
 
 def receive(conn, peer_addr):
-    while data := conn.recv(1024):
-        timestamp = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
 
+    while data := conn.recv(1024):
+
+        timestamp = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
+        message = data.decode("utf-8")
+
+        with open(file_path, "a", encoding="utf-8") as md_file:
+            md_file.write(f"\n{peer_addr} | {timestamp}: {message}\n")
+            md_file.flush()
 
         print(peer_addr)
-        print(f"\n{peer_addr} | {timestamp}: {data.decode("utf-8")}")
+        print(f"\n{peer_addr} | {timestamp}: {message}")
 
 
 if __name__ == "__main__":
