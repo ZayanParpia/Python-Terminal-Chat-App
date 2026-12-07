@@ -8,6 +8,8 @@ import os
 
 welcome = "HELLO!"
 
+rate_timer = 0
+
 def timer_seconds():
     global rate_timer
     rate_timer = 0
@@ -16,7 +18,7 @@ def timer_seconds():
             time.sleep(1)
             rate_timer += 1
 
-            if rate_timer >= 60:
+            if rate_timer >= 10:
                 rate_timer = 0
         except ConnectionAbortedError:
             break
@@ -38,10 +40,22 @@ def export_message(sender, timestamp, message):
 def test():
     global server
 
+    global start_timer_seconds
+
+    global rate_limit
+
+    rate_limit = 0
+
+    if rate_timer == 10:
+        rate_limit = 0
+
     SERVER = "0.0.0.0"
     PORT = 2009
     
     ADDRESS = (SERVER, PORT)
+
+    timer_thread = threading.Thread(target=timer_seconds, daemon=True)
+    timer_thread.start()
 
     print("TEST")
 
@@ -69,15 +83,28 @@ def test():
     while True:
         try:
             msg = input("\nENTER DM MESSAGE: ")
-            conn.sendall(msg.encode("utf-8"))
-            timestamp = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
-            print(f"\nYOU | {timestamp} : {msg}")
-            export_message("YOU", timestamp, msg)
 
-            if msg == "!CLOSE" or msg == b"":
+            if rate_limit > 10 and rate_timer < 10:
+                print(f"RATE LIMITED, WAIT {10 - rate_timer} SECONDS...")
+
+                if rate_timer == 0:
+                    rate_limit = 0
+
+            else:
+                conn.sendall(msg.encode("utf-8"))
+
+                timestamp = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
+                print(f"\nYOU | {timestamp} : {msg}")
+
+                export_message("YOU", timestamp, msg)
+
+                rate_limit += 1
+
+
+                if msg == "!CLOSE" or msg == b"":
                 
-                os._exit(0)
-                break
+                    os._exit(0)
+                    break
         except KeyboardInterrupt:
             os._exit(0)
 

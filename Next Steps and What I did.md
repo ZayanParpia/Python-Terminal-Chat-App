@@ -214,11 +214,11 @@ Steps for Dec 7, 2026
 
 
 
-Adjust Rate Limiting to 30 words a minute and for demo do 10 for 10 seconds
+Adjust Rate Limiting to 30 words a minute and for demo do 10 for 10 seconds ✅
 
 
 
-Add it to DM and DM\_RECV
+Add it to DM and DM\_RECV ✅
 
 
 
@@ -230,7 +230,7 @@ Encrypted traffic
 
 
 
-Create README.md outline
+EDIT README.md outline
 List Problems Faced
 
 

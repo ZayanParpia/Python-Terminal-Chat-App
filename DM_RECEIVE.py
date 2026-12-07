@@ -3,6 +3,23 @@ import threading
 from datetime import datetime
 import queue
 import os
+import time
+
+rate_timer = 0
+
+
+def timer_seconds():
+    global rate_timer
+    rate_timer = 0
+    while True:
+        try:
+            time.sleep(1)
+            rate_timer += 1
+
+            if rate_timer >= 10:
+                rate_timer = 0
+        except ConnectionAbortedError:
+            break
 
 dm_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
@@ -25,11 +42,20 @@ def export_message(sender, timestamp, message):
 
 
 def start(dm_ip):
+    global rate_limit
+
+    rate_limit = 0
+
+    if rate_timer == 10:
+        rate_limit = 0
+
     dm_socket.connect((dm_ip, 2009))
-            
-    
+
     print(f"Connceted to {dm_ip}...")
     ip_address.put(dm_ip)
+
+    timer_thread = threading.Thread(target=timer_seconds, daemon=True)
+    timer_thread.start()
 
     receive_messages = threading.Thread(target=receive, daemon=True)
     receive_messages.start()
@@ -38,12 +64,18 @@ def start(dm_ip):
         try:
 
             msg = input("ENTER DM MESSAGE: ")
-            dm_socket.send(msg.encode("utf-8"))
-            now = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
-            print(f"\nYOU | {now}: {msg} ")
-            export_message("YOU", now, msg)
-            
-                
+
+            if rate_limit > 10 and rate_timer < 10:
+                print(f"RATE LIMITED, WAIT {10 - rate_timer} SECONDS...")
+                if rate_timer == 0:
+                    rate_limit = 0
+            else:
+                dm_socket.send(msg.encode("utf-8"))
+                now = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
+                print(f"\nYOU | {now}: {msg} ")
+                export_message("YOU", now, msg)
+                rate_limit += 1
+
             if msg == "!CLOSE" or msg == b"":
                 os._exit(0)
                 break

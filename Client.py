@@ -10,8 +10,6 @@ from datetime import datetime
 
 rate_timer = 0
 
-
-
 timer_seconds = 0
 
 folder = "EXPORT"
@@ -73,7 +71,7 @@ def start():
     global rate_limit
     rate_limit = 0
 
-    if rate_timer == 60:
+    if rate_timer == 10:
         rate_limit = 0
 
     while True:
@@ -119,7 +117,7 @@ def start():
 
                 else:
                     
-                    if rate_limit > 6 and rate_timer < 10:
+                    if rate_limit > 10 and rate_timer < 10:
                         print(f"RATE LIMITED, WAIT {10 - rate_timer} SECONDS...")
                         if rate_timer == 0:
                             rate_limit = 0
