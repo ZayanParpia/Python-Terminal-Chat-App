@@ -125,11 +125,14 @@ def handle_client(conn, addr):
 
         except ConnectionResetError or ConnectionAbortedError:
             remove_ip = connections.index(conn)
+
             connections.remove(conn)
+
             ip_addresses.pop(remove_ip)
 
             
             conn.close()
+
             
             print(f"{addr[0]} Disconnected...")
             
@@ -153,7 +156,7 @@ def broadcast():
             
 def start():
     server.listen()
-
+    server_commands_thread = threading.Thread(target=server_commands, daemon=True).start()
     boradcast_thread = threading.Thread(target=broadcast, daemon=True).start()
     
     while True:
@@ -173,5 +176,26 @@ def start():
         print(f"{addr[0]} Connected")
 
         thread.start()
+
+def server_commands():
+    
+
+    while True:
+        server_command = input('Enter Server Command: ')
+
+        if server_command == "!LIST": 
+
+            for index, element in enumerate(ip_addresses):
+                server_ip_list = f"[{index}]: {element}"
+                print(server_ip_list)
+                
+        elif "!KICK:" in server_command:
+
+            kick_ip = server_command.split(":")[1]
+            
+            conn = connections[int(kick_ip)]
+            conn.send(b"SERVER:KICK")
+            
+        
 
 start()

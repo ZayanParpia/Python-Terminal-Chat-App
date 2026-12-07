@@ -182,7 +182,7 @@ def receive():
                    
             else:
                 print("FALSE")
-
+        
         if "SERVER: DM |" in data:
 
             msg_send = False
@@ -198,6 +198,9 @@ def receive():
             client.close()
 
             DM_RECEIVE.start(dm_ip)
+        elif "SERVER:KICK" in data:
+            client.close()
+            print("\nYOU HAVE BEEN KICKED FROM THE SERVER...")
 
             
 

@@ -222,7 +222,15 @@ Add it to DM and DM\_RECV ✅
 
 
 
-Kick People from network on server
+Kick People from network on server  ✅
+
+
+
+Comments
+
+
+
+Sending DM request while its not there on characters 
 
 
 
