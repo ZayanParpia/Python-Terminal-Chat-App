@@ -8,10 +8,7 @@ import DM_RECEIVE
 import os
 from datetime import datetime
 
-rate_timer = 0
-
-timer_seconds = 0
-
+# Export setup
 folder = "EXPORT"
 os.makedirs(folder, exist_ok=True)
 
@@ -21,7 +18,11 @@ if os.path.exists(file_path):
   today = datetime.now().strftime("%Y-%m-%d %H:%M")
   file_path = os.path.join(folder, f"EXPORT_{today}.md")
 
+rate_timer = 0
 
+timer_seconds = 0
+
+# Limits message timing to ten-second intervals.
 def timer_seconds():
     global rate_timer
     rate_timer = 0
@@ -66,6 +67,7 @@ while True:
     except ValueError:
         print("Invalid Color, Try Again")
 
+# Connects to the server and handles message input.
 def start():
     global start_timer_seconds
     global rate_limit
@@ -98,8 +100,6 @@ def start():
         try:
             
             if msg_send == True:
-                #print(f"msg_send status : {msg_send}")
-
                 msg = input("ENTER MESSAGE TO SERVER: ")
                     
                 if msg == "!CLOSE":
@@ -138,10 +138,8 @@ def start():
 
         except OSError:
             pass
-            #return
 
-
-
+# Receives and processes messages from the server.
 def receive():
     global client
     global msg_send 
@@ -158,7 +156,6 @@ def receive():
         except ConnectionAbortedError:
             return
 
-        #DM HANDLE
         if "DM REQUEST" in data:
             
             print(f"\n{color}\n{data}\n")
@@ -172,13 +169,9 @@ def receive():
                 client.close()
                 
                 DM.test()
-
                 
                 
                 print(f"Connecting to DM with...")
-                
-                #print(f"msg_send status after y : {msg_send}")
-                
                    
             else:
                 print("FALSE")
@@ -201,15 +194,6 @@ def receive():
         elif "SERVER:KICK" in data:
             client.close()
             print("\nYOU HAVE BEEN KICKED FROM THE SERVER...")
-
-            
-
-            # client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            
-            # print(f"Connecting to {dm_ip}...")
-
-            # client.connect((dm_ip, 2009))
-
 
         else:
             print(f"\n{color}\n{data}\n")

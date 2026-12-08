@@ -226,11 +226,11 @@ Kick People from network on server  ✅
 
 
 
-Comments
+Comments ✅
 
 
 
-Sending DM request while its not there on characters 
+Sending DM request while its not there on characters
 
 
 
@@ -239,7 +239,16 @@ Encrypted traffic
 
 
 EDIT README.md outline
+
+
+
 List Problems Faced
+
+
+
+EDIT README.md outline
+
+
 
 
 

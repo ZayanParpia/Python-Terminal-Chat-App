@@ -8,6 +8,7 @@ import os
 
 welcome = "HELLO!"
 
+# Limits message timing to ten-second intervals.
 rate_timer = 0
 
 def timer_seconds():
@@ -22,7 +23,7 @@ def timer_seconds():
                 rate_timer = 0
         except ConnectionAbortedError:
             break
-        
+# Export setup
 folder = "EXPORT"
 os.makedirs(folder, exist_ok=True)
 
@@ -31,12 +32,12 @@ if os.path.exists(file_path):
     today = datetime.now().strftime("%Y-%m-%d")
     file_path = os.path.join(folder, f"EXPORT_{today}.md")
 
-
+# Writes one direct message to the export log.
 def export_message(sender, timestamp, message):
     with open(file_path, "a", encoding="utf-8") as md_file:
         md_file.write(f"\n{sender} | {timestamp}: {message}\n")
 
-
+# Starts the direct-message server and handles message input.
 def test():
     global server
 
@@ -72,8 +73,6 @@ def test():
 
     server.listen()
 
-    # threading.Thread(target=join_self, daemon=True).start()
-
     conn, addr = server.accept()
     conn.send(welcome.encode("utf-8"))
 
@@ -108,7 +107,7 @@ def test():
         except KeyboardInterrupt:
             os._exit(0)
 
-
+# Receives and logs messages from the direct-message peer.
 def receive(conn, peer_addr):
 
     while data := conn.recv(1024):

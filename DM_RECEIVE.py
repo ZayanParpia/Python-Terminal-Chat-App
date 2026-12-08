@@ -7,7 +7,7 @@ import time
 
 rate_timer = 0
 
-
+# Limits message timing to ten-second intervals.
 def timer_seconds():
     global rate_timer
     rate_timer = 0
@@ -25,6 +25,7 @@ dm_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 ip_address = queue.Queue()
 
+# Export setup
 folder = "EXPORT"
 os.makedirs(folder, exist_ok=True)
 
@@ -34,13 +35,13 @@ if os.path.exists(file_path):
   today = datetime.now().strftime("%Y-%m-%d")
   file_path = os.path.join(folder, f"EXPORT_{today}.md")
 
-
+# Writes one direct message to the export log.
 def export_message(sender, timestamp, message):
     with open(file_path, "a", encoding="utf-8") as md_file:
         md_file.write(f"{timestamp} | {sender}: {message}\n")
         md_file.flush()
 
-
+# Connects to the direct-message peer and handles message input.
 def start(dm_ip):
     global rate_limit
 
@@ -84,10 +85,8 @@ def start(dm_ip):
 
         except OSError:
             pass
-            #return
 
-
-
+# Receives and logs messages from the direct-message peer.
 def receive():
     global dm_socket
     global msg_send 
