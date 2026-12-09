@@ -38,7 +38,7 @@ def export_message(sender, timestamp, message):
         md_file.write(f"\n{sender} | {timestamp}: {message}\n")
 
 # Starts the direct-message server and handles message input.
-def test():
+def DM_START():
     global server
 
     global start_timer_seconds
@@ -124,4 +124,4 @@ def receive(conn, peer_addr):
 
 
 if __name__ == "__main__":
-    test()
+    DM_START()

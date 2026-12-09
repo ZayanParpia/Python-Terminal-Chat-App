@@ -230,23 +230,19 @@ Comments ✅
 
 
 
-Sending DM request while its not there on characters
+Sending DM request while its not there on characters ✅
 
 
 
-Encrypted traffic
+List Problems Faced ✅
 
 
 
-EDIT README.md outline
 
 
-
-List Problems Faced
-
+Package in docker ✅
 
 
-EDIT README.md outline
 
 
 
@@ -254,9 +250,19 @@ EDIT README.md outline
 
 Create Diagram
 
+EDIT README.md outline
+
+\-include Digram
+
+\-Include Logic
+
+\-Include projects
+
 
 
 AFTER LOGIC
 
-GUI Twice a week sessions for python
+
+
+GUI Twice a week sessions for python Encrypted traffic
 

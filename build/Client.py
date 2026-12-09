@@ -168,7 +168,7 @@ def receive():
 
                 client.close()
                 
-                DM.test()
+                DM.DM_START()
                 
                 
                 print(f"Connecting to DM with...")
