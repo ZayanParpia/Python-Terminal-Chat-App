@@ -14,7 +14,7 @@ A text-based chat application that uses TCP sockets for group messages and direc
 | `DM_RECEIVE.py` | Connects to the other user’s DM listener and sends and receives DM messages. |
 | `EXPORT/` | Created automatically for exported chat messages. The path is relative to the directory the script is run from. |
 | `README.md` | Project documentation. |
-| `Diagram.png` | Diagram placeholder. Add the image file to this folder. |
+| `Diagram.png` | Project architecture diagram. |
 
 The scripts use Python standard-library modules. `Server.py` imports `tkinter`, but does not create a GUI. No third-party packages are used by the current chat code.
 
