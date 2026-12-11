@@ -101,6 +101,10 @@ The name `timer_seconds` is used both for a module-level value and for a functio
 
 ## ▶️ Run the project
 
+## 🎬 Demo
+
+[DEMO.mp4](file:///c%3A/Users/ikepa/OneDrive/Pictures/Python_LAN_CHAT/Video%20Demo/DEMO.mp4)
+
 Open separate terminals in the project folder.
 
 **Terminal 1, start the server:**

@@ -252,11 +252,35 @@ Create Diagram
 
 EDIT README.md outline
 
-\-include Digram
+\-include Digram ✅
 
-\-Include Logic
+\-Include Logic ✅
 
-\-Include projects
+
+
+CREATE VIDEO DEMO FOR IT
+
+
+
+CHANGE TECH STACK DIAGRAM
+
+
+
+Edit portfolio for it 
+
+
+
+Edit readme for things not allowed in program aswell
+
+
+
+Edit readme for other files
+
+
+
+Add to website
+
+AND MAKE SURE ERROR HANDLING IS THERE TO
 
 
 
