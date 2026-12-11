@@ -258,29 +258,39 @@ EDIT README.md outline
 
 
 
-CREATE VIDEO DEMO FOR IT
+CREATE VIDEO DEMO FOR IT ✅
 
 
+
+Edit portfolio for it ✅
+
+
+
+Edit readme for things not allowed in program aswell ✅
+
+
+
+Edit readme for other files ✅
+
+
+
+Add to website ✅
+
+AND MAKE SURE ERROR HANDLING IS THERE TO ✅
+
+
+
+Tmr
 
 CHANGE TECH STACK DIAGRAM
 
 
 
-Edit portfolio for it 
+Rate limit video 
 
 
 
-Edit readme for things not allowed in program aswell
-
-
-
-Edit readme for other files
-
-
-
-Add to website
-
-AND MAKE SURE ERROR HANDLING IS THERE TO
+Error handling in README.md
 
 
 
